@@ -55,6 +55,7 @@ export default function AssistantPage() {
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Fallbacks de i18n seguros para aiChat
   const aiT = t.aiChat || {
@@ -209,7 +210,13 @@ export default function AssistantPage() {
       })
     );
 
-    if (!textToSend) setInputValue("");
+    if (!textToSend) {
+      setInputValue("");
+      // Mantém o cursor focado no campo para continuar digitando sem precisar clicar novamente
+      requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+    }
     setIsLoading(true);
 
     // Detecção inteligente de cards para anexar na resposta
@@ -441,6 +448,9 @@ export default function AssistantPage() {
       );
     } finally {
       setIsLoading(false);
+      requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
     }
   };
 
@@ -745,12 +755,12 @@ export default function AssistantPage() {
             className="max-w-3xl mx-auto relative flex items-center shadow-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all"
           >
             <input
+              ref={inputRef}
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder={aiT.inputPlaceholder}
-              disabled={isLoading}
-              className="flex-1 bg-transparent px-4 py-3.5 text-sm outline-hidden text-slate-900 dark:text-slate-100 placeholder-slate-400 disabled:opacity-50"
+              className="flex-1 bg-transparent px-4 py-3.5 text-sm outline-hidden text-slate-900 dark:text-slate-100 placeholder-slate-400"
             />
 
             <button
