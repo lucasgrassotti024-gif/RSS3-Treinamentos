@@ -25,7 +25,13 @@ import {
   subscribeToOfflineCourses,
 } from "@/lib/offline-manager";
 import { CourseDemonstration, LessonDemonstration, CertificateDemonstration, LessonAttachment } from "@/types";
-import { VISUAL_ASSETS_MAP } from "@/components/illustrations/pilot-5s-assets";
+import { VISUAL_ASSETS_MAP as PILOT_5S_ASSETS } from "@/components/illustrations/pilot-5s-assets";
+import { PIPING_VISUAL_ASSETS } from "@/components/illustrations/piping-assets";
+
+const ALL_VISUAL_ASSETS: Record<string, React.FC<{ className?: string }>> = {
+  ...PILOT_5S_ASSETS,
+  ...PIPING_VISUAL_ASSETS,
+};
 import {
   ArrowLeft,
   ChevronLeft,
@@ -1198,7 +1204,7 @@ export default function LearningPlayerClient({
                   )}
 
                   {/* 2.1. RECURSO VISUAL: DIAGRAMA / MATRIZ EXPLICATIVA */}
-                  {lessonContent.visualAsset && lessonContent.visualAsset.componentKey && VISUAL_ASSETS_MAP[lessonContent.visualAsset.componentKey] && (
+                  {lessonContent.visualAsset && lessonContent.visualAsset.componentKey && ALL_VISUAL_ASSETS[lessonContent.visualAsset.componentKey] && (
                     <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                         <div className="flex items-center gap-2">
@@ -1213,7 +1219,7 @@ export default function LearningPlayerClient({
                       </div>
 
                       <div className="w-full flex justify-center py-2" role="img" aria-label={lessonContent.visualAsset.alt[langKey] || lessonContent.visualAsset.alt["pt-BR"]}>
-                        {React.createElement(VISUAL_ASSETS_MAP[lessonContent.visualAsset.componentKey])}
+                        {React.createElement(ALL_VISUAL_ASSETS[lessonContent.visualAsset.componentKey])}
                       </div>
 
                       <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-start gap-2 text-2xs sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed italic">

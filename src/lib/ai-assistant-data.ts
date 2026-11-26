@@ -1,3 +1,5 @@
+import { DEMO_COURSES, DEMO_MBAS, DEMO_SCHOOLS } from "@/lib/mock-data";
+
 export interface AICardAttachment {
   type: "course" | "mba" | "exam" | "certificate";
   id: string;
@@ -32,6 +34,13 @@ export interface QuickPrompt {
 
 export const AI_QUICK_PROMPTS: QuickPrompt[] = [
   {
+    id: "how-courses-work",
+    title: "Onde acho os cursos?",
+    prompt: "Onde acho os cursos disponíveis na plataforma e como me inscrevo?",
+    category: "courses",
+    iconName: "BookOpen",
+  },
+  {
     id: "how-certificates-work",
     title: "Como funcionam os Certificados?",
     prompt: "Como funciona a emissão e validação de certificados de conclusão teórica na plataforma RSS3 Treinamentos?",
@@ -46,11 +55,11 @@ export const AI_QUICK_PROMPTS: QuickPrompt[] = [
     iconName: "ShieldAlert",
   },
   {
-    id: "how-to-start",
-    title: "Como navegar e assistir às aulas?",
-    prompt: "Como utilizo o portal para escolher um curso, assistir às aulas e acompanhar meu progresso?",
-    category: "platform",
-    iconName: "Compass",
+    id: "tubulacoes-pipes",
+    title: "Identificação de Tubulações (NBR 6493)",
+    prompt: "Como identificar o que circula em cada tubulação e quais cores representam vapor, água, químicos e incêndio?",
+    category: "safety",
+    iconName: "Pipette",
   },
   {
     id: "offline-mode",
@@ -58,13 +67,6 @@ export const AI_QUICK_PROMPTS: QuickPrompt[] = [
     prompt: "Como funciona o modo offline para equipes em áreas operacionais ou frentes de trabalho externas?",
     category: "platform",
     iconName: "WifiOff",
-  },
-  {
-    id: "5s-methodology",
-    title: "Metodologia 5S e Produtividade",
-    prompt: "Pode me explicar os 5 sensos da metodologia 5S e como aplicar na rotina industrial?",
-    category: "courses",
-    iconName: "Layers",
   },
   {
     id: "nr12-lockout",
@@ -77,193 +79,218 @@ export const AI_QUICK_PROMPTS: QuickPrompt[] = [
 
 interface KnowledgeSnippet {
   keywords: string[];
+  patterns?: RegExp[];
   responses: string[];
   suggestedActions?: { label: string; href?: string; query?: string }[];
+  cardAttachment?: { type: "course" | "mba" | "certificate" | "exam"; id: string };
 }
 
 export const AI_KNOWLEDGE_BASE: KnowledgeSnippet[] = [
   {
-    keywords: ["certificado", "certificados", "diploma", "validação", "validar", "hash", "autenticidade"],
+    keywords: [
+      "onde acho os cursos",
+      "onde acho curso",
+      "onde estao os cursos",
+      "onde vejo os cursos",
+      "onde fica os cursos",
+      "como acho os cursos",
+      "onde encontro os cursos",
+      "achar cursos",
+      "ver cursos",
+      "catalogo de cursos",
+      "listar cursos",
+      "cursos disponiveis",
+      "quero fazer curso",
+      "como me inscrevo",
+    ],
+    patterns: [
+      /onde.*(acho|estao|fica|encontro|vejo|tem).*(curso|treinamento|aula)/i,
+      /como.*(fazer|assistir|entrar|acessar).*(curso|treinamento|aula)/i,
+    ],
     responses: [
-      "Assim que você conclui as aulas teóricas de um curso, seu certificado fica disponível automaticamente na aba **Certificados**. Ele tem validação digital auditável com código exclusivo. Lembrando que em NRs regulamentadas, a habilitação de campo exige também o treinamento prático presencial com o instrutor!",
-      "Você pode consultar e baixar seus certificados em PDF direto na aba **Certificados** do menu superior! Eles contam com verificação pública e código criptografado seguro. Precisa de ajuda com algum curso específico?",
+      "Você encontra todos os nossos treinamentos diretamente no **Catálogo de Cursos** no menu superior (ou pelo link `/catalogo`)!\n\nLá você pode filtrar por área (Segurança, Hidrojato, Mecânica, Pintura Industrial, Gestão, etc.), ver a ementa detalhada de cada formação e começar a assistir na hora. Qual tema ou norma você gostaria de aprender hoje?",
+      "Todos os cursos oficiais da RSS3 Treinamentos estão centralizados no **Catálogo** (`/catalogo`)!\n\nTemos treinamentos em Normas Regulamentadoras (NR-06, NR-10, NR-11, NR-12, NR-20, NR-35), operações especializadas de Hidrojateamento, Identificação de Tubulações industriais, Manutenção e ferramentas de produtividade. Você pode clicar no menu **Cursos** para navegar por todos eles!",
+    ],
+    suggestedActions: [
+      { label: "Ir para o Catálogo de Cursos", href: "/catalogo" },
+      { label: "Ver Meu Painel de Estudos", href: "/dashboard" },
+    ],
+  },
+  {
+    keywords: [
+      "tubulacao",
+      "tubulacoes",
+      "cano",
+      "canos",
+      "efluente",
+      "efluentes",
+      "vapor",
+      "nbr 6493",
+      "cor de tubulacao",
+      "cores das tubulacoes",
+    ],
+    patterns: [/tubula[cç]/i, /nbr\s*6493/i, /cor.*tub/i],
+    responses: [
+      "A identificação de tubulações industriais segue a **ABNT NBR 6493** e a **NR-26** com cores bem definidas:\n\n• **Vermelho:** Água e combate a incêndio (hidrantes, sprinklers)\n• **Verde:** Água em geral (potável, industrial, resfriamento)\n• **Azul:** Ar comprimido (serviço e instrumentos)\n• **Branco:** Vapor d'água superaquecido ou saturado\n• **Alaranjado:** Produtos químicos agressivos e ácidos\n• **Amarelo:** Gases industriais não liquefeitos (GLP, gás natural, nitrogênio)\n• **Alumínio / Preto:** Combustíveis líquidos (diesel, solventes, óleo pesado)\n• **Marrom:** Materiais fragmentados, rejeitos e efluentes industriais\n\n**Regra de ouro:** Nunca confie só na cor de longe! A identificação segura exige a **Cor + Nome do Fluido + Seta de Sentido de Fluxo** e conferência no P&ID da fábrica.",
+    ],
+    suggestedActions: [
+      { label: "Acessar Curso de Tubulações Industriais", href: "/catalogo/c-identificacao-tubulacoes-fluidos-riscos" },
+      { label: "Ver Catálogo Completo", href: "/catalogo" },
+    ],
+  },
+  {
+    keywords: ["certificado", "certificados", "diploma", "validacao", "validar", "hash", "autenticidade"],
+    responses: [
+      "Assim que você conclui as aulas teóricas e a avaliação de um curso (atingindo 70% ou mais de acerto), seu certificado fica disponível automaticamente na aba **Certificados** do menu superior!\n\nEle vem com autenticação criptográfica em duas camadas (hash canônico e validação pública por QR Code). Importante: para NRs que exigem operação física (como NR-35, NR-33 e NR-12), o certificado EAD comprova o conteúdo teórico, e a habilitação prática presencial é realizada em campo com instrutor credenciado e ASO vigente.",
+      "Você pode consultar e baixar seus certificados em PDF direto na aba **Certificados**! Qualquer auditor pode verificar a autenticidade pelo código digitando em `/validar`. Precisa de suporte com algum certificado seu?",
     ],
     suggestedActions: [
       { label: "Ver Meus Certificados", href: "/certificados" },
-      { label: "Validar Autenticidade", href: "/validar" },
+      { label: "Validar Autenticidade Pública", href: "/validar" },
     ],
   },
   {
-    keywords: ["nr", "norma", "regulamentadora", "nr-35", "nr 35", "nr-33", "nr 33", "nr-10", "nr 10", "nr-12", "nr 12", "altura", "confinado", "eletricidade", "máquinas", "prática", "presencial", "habilitação"],
+    keywords: [
+      "nr",
+      "norma",
+      "regulamentadora",
+      "nr-35",
+      "nr 35",
+      "nr-33",
+      "nr 33",
+      "nr-10",
+      "nr 10",
+      "nr-12",
+      "nr 12",
+      "nr-20",
+      "nr 20",
+      "altura",
+      "confinado",
+      "eletricidade",
+      "maquinas",
+      "pratica",
+      "presencial",
+      "habilitacao",
+    ],
     responses: [
-      "As Normas Regulamentadoras são a base de tudo na segurança industrial: NR-35 cuida de trabalho em altura, NR-33 de espaços confinados, NR-12 de máquinas e bloqueios, e NR-10 de parte elétrica. Aqui na plataforma você faz toda a formação teórica e, para atuar na prática em campo, realiza o treinamento prático com os instrutores e ASO vigente. Qual NR você precisa aprender hoje?",
-      "Trabalhamos forte com as principais NRs (NR-35, NR-33, NR-10, NR-12, NR-20). O conteúdo teórico online te prepara com excelência, e a validação prática presencial garante a conformidade operacional de campo. Quer que eu te indique um curso específico de segurança?",
+      "As Normas Regulamentadoras (NRs) são a espinha dorsal da segurança industrial:\n\n• **NR-35:** Trabalho em Altura (fator de queda, ZLC, cinto e ancoragem)\n• **NR-33:** Espaços Confinados (PET, medição contínua de gases e vigia)\n• **NR-12:** Máquinas e Equipamentos (proteções intertravadas e LOTO)\n• **NR-10:** Segurança em Eletricidade (5 passos de desenergização e arco)\n• **NR-20:** Inflamáveis e Combustíveis\n\nAqui na plataforma você realiza toda a capacitação teórica com provas situacionais. Para a habilitação prática legal, a etapa presencial é realizada com instrutores e validação médica ocupacional.",
     ],
     suggestedActions: [
-      { label: "Explorar Cursos de NRs", href: "/catalogo" },
-      { label: "Consultar Desafios Técnicos", href: "/desafios" },
+      { label: "Ver Cursos de NRs no Catálogo", href: "/catalogo" },
+      { label: "Treinar em Desafios Práticos", href: "/desafios" },
     ],
   },
   {
-    keywords: ["offline", "sem internet", "área", "campo", "sinal", "baixar", "salvar"],
+    keywords: ["hidrojato", "hidrojateamento", "hidrovacuo", "alta pressao", "uhp", "bico", "lanceiro"],
     responses: [
-      "A plataforma funciona muito bem no campo sem internet! Você pode abrir e salvar os guias técnicos ou cursos, e mesmo que o sinal caia, seu progresso fica salvo no aparelho e sincroniza sozinho assim que a rede voltar. Bem prático pra quem tá na frente de serviço!",
+      "Nas operações pesadas de Hidrojateamento e Hidrovácuo onde a RSS3 é especialista, trabalhamos com pressões extremas que chegam de 1.000 até mais de 2.800 bar!\n\nIsso exige disciplina máxima: zona de exclusão balizada, cabos de segurança anti-chicoteamento (*whipchecks*) em 100% das conexões flexíveis, válvula de alívio rápido de pé (pedal homem-morto) e armadura completa de kevlar reforçado para o lanceiro. Qualquer microfuro corta como navalha!",
     ],
     suggestedActions: [
-      { label: "Ir para Catálogo", href: "/catalogo" },
-      { label: "Ver Meu Painel", href: "/dashboard" },
+      { label: "Curso de Hidrojato de Alta Pressão", href: "/catalogo/c-hidrojato-seguranca" },
+      { label: "Ver Catálogo Geral", href: "/catalogo" },
     ],
   },
   {
-    keywords: ["5s", "senso", "seiri", "seiton", "seiso", "seiketsu", "shitsuke", "organização", "qualidade", "lean"],
+    keywords: ["loto", "bloqueio", "etiquetagem", "energia zero", "lockout", "tagout", "desenergizacao"],
     responses: [
-      "O 5S é a chave da organização: descartar o que não presta, colocar cada coisa no seu lugar demarcado, manter a área limpa inspecionando ferramentas, padronizar as regras visuais e manter a disciplina contínua todo dia. Quer dicas de como aplicar na sua bancada ou oficina?",
+      "O procedimento LOTO (Lockout/Tagout) é o método inegociável de isolamento de energias perigosas:\n\n1. Identificar todas as fontes de energia (elétrica, pneumática, hidráulica, vapor, cinética);\n2. Desligar e seccionar o equipamento;\n3. Aplicar o bloqueio físico com cadeado individual e etiqueta de identificação;\n4. Purgar/aliviar a energia residual (drenos, calços mecânicos);\n5. Testar o estado de energia zero antes de iniciar qualquer intervenção física.",
     ],
     suggestedActions: [
-      { label: "Acessar Curso de 5S", href: "/catalogo" },
-      { label: "Testar no Módulo de Desafios", href: "/desafios" },
+      { label: "Acessar Curso de NR-12 e Máquinas", href: "/catalogo/c-nr12-seguranca-maquinas-equipamentos" },
+      { label: "Ir para o Catálogo", href: "/catalogo" },
     ],
   },
   {
-    keywords: ["como usar", "navegar", "funciona o site", "onde clico", "como comeco", "primeiro acesso", "o que fazer"],
+    keywords: ["pintura", "industrial", "jateamento", "rugosidade", "tinta", "orvalho", "anticorrosiva"],
     responses: [
-      "Opa! Mexer aqui é bem tranquilo. Você pode ir em **Cursos** para ver todas as aulas disponíveis, no **Meu Painel** para acompanhar suas horas e progresso, e em **Desafios** para treinar com simulados. Se concluir os módulos teóricos, seus certificados ficam salvos na aba **Certificados**. O que você tá querendo fazer primeiro?",
-      "É bem simples! O menu principal te leva para tudo: nos **Cursos** você escolhe o que quer aprender, no **Meu Painel** vê seu progresso e notas, e na aba **Certificados** você baixa seus comprovantes assim que terminar as matérias. Tem alguma área que você queira achar agora?",
+      "Na Pintura Industrial e Tratamento de Superfície, o controle técnico de qualidade é rigoroso: preparação mecânica Sa 2½ (metal quase branco) ou Sa 3 (metal branco), umidade relativa máxima de 85%, temperatura da chapa pelo menos 3 °C acima do Ponto de Orvalho e medição de película úmida (pente EPU) e seca (EPS).",
+    ],
+    suggestedActions: [
+      { label: "Ver Curso de Pintura Industrial", href: "/catalogo/c-pintura-industrial" },
+      { label: "Explorar Catálogo", href: "/catalogo" },
     ],
   },
   {
-    keywords: ["oi", "ola", "eai", "opa", "fala", "salve", "hey", "hello"],
+    keywords: ["offline", "sem internet", "sinal", "campo", "baixar", "salvar"],
     responses: [
-      "Fala aí! Tudo na paz? Como posso te ajudar hoje?",
-      "Opa! Tudo bem por aí? No que posso te dar uma força agora?",
-      "Olá! Tudo tranquilo? Me conta, o que você tá precisando hoje?",
-      "E aí, beleza? Estou por aqui! Pode mandar sua dúvida ou o que quiser trocar de ideia.",
+      "A plataforma RSS3 Treinamentos possui suporte a **Modo Offline**! Você pode salvar seus cursos e guias de campo no dispositivo. Se o sinal cair na área operacional ou na parada de fábrica, suas leituras e progresso ficam guardados no aparelho e sincronizam automaticamente assim que a conexão retornar.",
+    ],
+    suggestedActions: [
+      { label: "Ir para o Catálogo", href: "/catalogo" },
+      { label: "Acessar Meu Painel", href: "/dashboard" },
     ],
   },
   {
-    keywords: ["tudo bem", "como vai", "tudo bom", "como voce esta", "beleza"],
+    keywords: ["oi", "ola", "eai", "opa", "fala", "salve", "hey", "hello", "bom dia", "boa tarde", "boa noite"],
     responses: [
-      "Tudo ótimo por aqui, e com você? Espero que o dia esteja sendo produtivo! No que posso te ajudar hoje?",
-      "Comigo tá tudo certo! Pronto pra te ajudar nos estudos ou tirar qualquer dúvida. E por aí, tudo bem?",
-      "100%! Valeu por perguntar. Como posso te dar uma mão hoje?",
+      "Olá! Tudo bem? Sou o Copiloto da RSS3 Treinamentos. Estou à disposição para tirar dúvidas sobre cursos, normas regulamentadoras, segurança operacional ou como navegar na plataforma. O que você gostaria de ver hoje?",
+      "Fala aí! Tudo tranquilo por aqui. Como posso te dar uma mão hoje? Se quiser encontrar um curso, tirar dúvidas de campo ou entender sobre certificados, só falar!",
     ],
-  },
-  {
-    keywords: ["bom dia"],
-    responses: [
-      "Bom dia! Tudo bem? Como posso te ajudar hoje?",
-      "Bom dia! Tudo certo por aí? Quer saber ou tirar dúvida sobre algo?",
-      "Bom dia! Tudo na paz? Em que posso te dar uma mão hoje?",
-    ],
-  },
-  {
-    keywords: ["boa tarde"],
-    responses: [
-      "Boa tarde! Tudo bem? Como posso te ajudar hoje?",
-      "Boa tarde! Tudo tranquilo por aí? Em que posso te dar uma força?",
-    ],
-  },
-  {
-    keywords: ["boa noite"],
-    responses: [
-      "Boa noite! Tudo bem? Precisa de ajuda com alguma coisa hoje?",
-      "Boa noite! Tudo tranquilo? Quer saber sobre algo em que eu possa ajudar?",
-    ],
-  },
-  {
-    keywords: ["obrigado", "valeu", "vlw", "obrigada", "agradecido", "tks", "thanks", "gracias"],
-    responses: [
-      "Imagina, tamo junto! Se precisar de mais alguma coisa, só mandar aqui! 👊",
-      "Por nada! Qualquer outra dúvida é só chamar. Bons estudos e bom trabalho! 🚀",
-      "De nada! Fico feliz em ajudar. Se pintar qualquer dúvida, estou por aqui! 😊",
-    ],
-  },
-  {
-    keywords: ["loto", "bloqueio", "etiquetagem", "energia zero", "lockout", "tagout"],
-    responses: [
-      "O LOTO (Lockout/Tagout) é aquele procedimento vital da NR-12: antes de mexer na máquina, você desliga, isola a energia (disjuntor ou válvula), põe seu cadeado individual e sua etiqueta, alivia qualquer pressão ou carga residual e testa se ela realmente não liga (energia zero). Nunca mexa sem seu cadeado próprio!",
-      "Bloqueio e etiquetagem é segurança máxima! A regra de ouro é: cada profissional com seu próprio cadeado físico e etiqueta com foto/nome, garantindo energia zero antes de colocar a mão em qualquer equipamento mecânico ou elétrico.",
-    ],
-  },
-  {
-    keywords: ["espaco confinado", "confinado", "nr33", "nr-33", "pet", "vigia", "gas", "oxigenio"],
-    responses: [
-      "Espaço Confinado (NR-33) é assunto sério: só se entra com a PET (Permissão de Entrada e Trabalho) assinada, medição contínua dos gases (oxigênio, inflamabilidade e tóxicos), ventilação ligada e o vigia posicionado do lado de fora o tempo inteiro. Jamais entre sem autorização formal!",
-      "Na NR-33 não tem jeitinho: vigia dedicado do lado de fora, teste atmosférico aprovado, PET emitida e equipe de resgate de prontidão. A segurança de quem entra depende 100% desse rigor.",
-    ],
-  },
-  {
-    keywords: ["altura", "nr35", "nr-35", "cinto", "talabarte", "queda", "ancoragem"],
-    responses: [
-      "Trabalho em Altura (NR-35) vale a partir de 2 metros de desnível com risco de queda. Cinto tipo paraquedista inspecionado, talabarte duplo ou trava-quedas ancorado em ponto seguro e aprovado, e a APR assinada pela equipe. Se sentir qualquer insegurança no equipamento, interrompa a subida!",
-      "Na altura, cada detalhe importa: conferir costuras do cinto, travas dos mosquetões e ponto de ancoragem antes de subir. E lembre: para atuar em campo precisa do treinamento prático presencial e ASO em dia!",
-    ],
-  },
-  {
-    keywords: ["hidrojato", "hidrojateamento", "alta pressao", "bico", "pistola"],
-    responses: [
-      "Hidrojato de alta pressão exige respeito total: isolamento da área com cones e fita, mangueiras presas com cabos de segurança (whipcheck) contra chicoteamento, válvula de alívio rápido (dump valve) na pistola e EPI de kevlar reforçado com botina de biqueira de aço. Segurança em primeiro lugar sempre!",
-    ],
-  },
-  {
-    keywords: ["pintura", "industrial", "jateamento", "rugosidade", "tinta", "orvalho"],
-    responses: [
-      "Na pintura industrial, além dos EPIs para vapores químicos, tem o cuidado técnico: preparar o metal (grau Sa 2½ ou Sa 3), respeitar o ponto de orvalho (a chapa deve estar pelo menos 3°C acima) e medir as espessuras úmida e seca da película. O que você gostaria de saber com mais detalhe?",
-    ],
-  },
-  {
-    keywords: ["5s", "senso", "seiri", "seiton", "seiso", "seiketsu", "shitsuke"],
-    responses: [
-      "O 5S transforma o dia a dia na indústria: 1. Descartar o que não usa; 2. Organizar cada coisa no seu lugar demarcado; 3. Limpar inspecionando máquinas; 4. Padronizar as regras visuais; 5. Manter a disciplina contínua. Quer ajuda para aplicar em algum setor específico?",
-    ],
-  },
-  {
-    keywords: ["apr", "analise preliminar", "permissao de trabalho", "pt", "risco"],
-    responses: [
-      "A APR é o escudo da equipe antes da tarefa: você divide a atividade em etapas, prevê o que pode dar errado (energia, queda, ruído, químicos), define as barreiras de proteção e todo mundo que vai atuar assina e se alinha junto antes de começar.",
-    ],
-  },
-  {
-    keywords: ["certificado", "diploma", "como emitir", "onde vejo meu certificado"],
-    responses: [
-      "Assim que você conclui as aulas teóricas de um curso, seu certificado fica disponível automaticamente na aba **Certificados**. Você pode baixar o PDF oficial com código canônico de validação e QR Code. Quer que eu te oriente sobre algum curso específico?",
-      "Seus certificados teóricos ficam salvos na área **Certificados** do menu. Eles possuem validação digital auditável com código único. Lembrando que em NRs práticas, a habilitação de campo depende do treino presencial com o instrutor!",
+    suggestedActions: [
+      { label: "Ver Catálogo de Cursos", href: "/catalogo" },
+      { label: "Consultar Meus Certificados", href: "/certificados" },
+      { label: "Fazer Desafios Práticos", href: "/desafios" },
     ],
   },
   {
     keywords: ["quem e voce", "quem e tu", "o que voce faz", "o que vc faz", "seu nome", "copiloto"],
     responses: [
-      "Sou o Copiloto da RSS3 Treinamentos! Estou aqui pra tirar suas dúvidas sobre a plataforma, explicar normas de segurança, trocar uma ideia sobre sua rotina industrial ou te dar dicas de cursos e carreira. Pode perguntar à vontade!",
+      "Sou o **Copiloto Inteligente da RSS3 Treinamentos**! Meu papel é te ajudar a navegar por toda a plataforma, encontrar treinamentos, tirar dúvidas sobre normas técnicas (NRs, ABNT, procedimentos operacionais da RSS3 e de clientes como a CMPC) e apoiar sua formação contínua.",
+    ],
+    suggestedActions: [
+      { label: "Explorar Cursos", href: "/catalogo" },
+      { label: "Ver Meu Painel", href: "/dashboard" },
     ],
   },
   {
-    keywords: ["ajuda", "socorro", "me ajuda", "duvida"],
+    keywords: ["ajuda", "socorro", "me ajuda", "duvida", "nao sei", "perdi"],
     responses: [
-      "Claro, manda aqui! O que tá pegando? Pode ser dúvida sobre um curso, uma norma técnica ou qualquer funcionalidade do site que eu te ajudo agora mesmo.",
-      "Com certeza! Me conta qual é a sua dúvida ou no que você tá com dificuldade que a gente resolve junto.",
+      "Estou aqui para te ajudar! Você pode me perguntar:\n\n• *'Onde acho os cursos da plataforma?'*\n• *'Como funciona a emissão de certificados?'*\n• *'Quais cores são usadas em tubulações industriais?'*\n• *'O que é LOTO na NR-12?'*\n• *'Como funciona o treinamento de Hidrojato ou Altura?'*\n\nMe conte o que você procura ou qual dúvida surgiu!",
+    ],
+    suggestedActions: [
+      { label: "Ir para o Catálogo de Cursos", href: "/catalogo" },
+      { label: "Acessar Central de Certificados", href: "/certificados" },
     ],
   },
 ];
 
+/**
+ * Motor local avançado com casamento difuso, correspondência por regex e busca semântica em cursos do catálogo
+ */
 export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "es" = "pt-BR"): {
   text: string;
   suggestedActions?: { label: string; href?: string; query?: string }[];
   topic?: "platform" | "safety" | "courses" | "general";
 } {
-  const normalized = userText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const raw = userText.trim().toLowerCase();
+  const normalized = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-  // Busca melhor correspondência na base de conhecimento local
-  let bestMatch: (typeof AI_KNOWLEDGE_BASE)[0] | null = null;
+  // 1. Verificação por padrões regex e palavras-chave específicas
+  let bestMatch: KnowledgeSnippet | null = null;
   let maxScore = 0;
 
   for (const item of AI_KNOWLEDGE_BASE) {
     let score = 0;
-    for (const kw of item.keywords) {
-      const normKw = kw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      if (normalized.includes(normKw)) {
-        score += normKw.length > 3 ? 3 : 1;
+
+    // Checa patterns regex primeiro
+    if (item.patterns) {
+      for (const pattern of item.patterns) {
+        if (pattern.test(raw) || pattern.test(normalized)) {
+          score += 15;
+        }
       }
     }
+
+    // Checa keywords
+    for (const kw of item.keywords) {
+      const normKw = kw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (normalized === normKw) {
+        score += 20;
+      } else if (normalized.includes(normKw)) {
+        score += normKw.length > 5 ? 8 : 4;
+      }
+    }
+
     if (score > maxScore) {
       maxScore = score;
       bestMatch = item;
@@ -271,53 +298,52 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   }
 
   if (bestMatch && maxScore > 0 && bestMatch.responses.length > 0) {
-    // Escolhe aleatoriamente uma resposta entre as opções disponíveis para ter variedade!
     const randomIndex = Math.floor(Math.random() * bestMatch.responses.length);
-    const chosenResponse = bestMatch.responses[randomIndex];
-
     return {
-      text: chosenResponse,
-      suggestedActions: [
-        { label: "Ver Cursos", href: "/catalogo" },
+      text: bestMatch.responses[randomIndex],
+      suggestedActions: bestMatch.suggestedActions || [
+        { label: "Ver Catálogo de Cursos", href: "/catalogo" },
         { label: "Meu Painel", href: "/dashboard" },
       ],
       topic: "general",
     };
   }
 
-  // Respostas de fallback naturais e variadas
-  const naturalFallbacksPt = [
-    "Fala aí! Entendi o que você disse. Como posso te dar uma mão com isso hoje? Se quiser explorar cursos, tirar dúvidas de segurança ou ver seu progresso, só falar!",
-    "Opa, estou por aqui! Me conta mais sobre o que você precisa. Posso te ajudar com treinamentos, normas industriais, certificados ou o que você quiser saber.",
-    "Beleza! Estou à disposição. Pode mandar sua dúvida de boa, seja sobre segurança no trabalho, rotina de campo ou como usar a plataforma.",
-    "Legal! Como posso te ajudar a resolver isso hoje? Fique à vontade pra perguntar qualquer coisa!",
-  ];
+  // 2. Busca dinâmica inteligente no catálogo de cursos cadastrados
+  const matchedCourses = DEMO_COURSES.filter((c) => {
+    const title = (c.title[locale] || c.title["pt-BR"]).toLowerCase();
+    const desc = (c.description[locale] || c.description["pt-BR"]).toLowerCase();
+    const words = normalized.split(/\s+/).filter((w) => w.length > 3);
+    return words.some((w) => title.includes(w) || desc.includes(w));
+  });
 
-  const naturalFallbacksEn = [
-    "Hey there! I got your message. How can I give you a hand today? Feel free to ask anything about safety regulations, courses, or your progress!",
-    "Hello! I'm here to help. Tell me a bit more about what you're looking for, and we'll figure it out together.",
-    "Hey! Anything you need regarding training, platform features or safety guidelines, just let me know!",
-  ];
+  if (matchedCourses.length > 0) {
+    const topCourses = matchedCourses.slice(0, 3);
+    const courseListText = topCourses
+      .map(
+        (c) =>
+          `• **${c.title[locale] || c.title["pt-BR"]}** (${c.workloadHours}h) — [Acessar curso](/catalogo/${c.id})`
+      )
+      .join("\n");
 
-  const naturalFallbacksEs = [
-    "¡Hola! Te entiendo perfectamente. ¿En qué te puedo dar una mano hoy? Si necesitas ayuda con cursos, normas de seguridad o certificados, ¡aquí estoy!",
-    "¡Buenas! Estoy a tu disposición. Cuéntame con confianza qué duda tienes y lo resolvemos juntos.",
-    "¡Hola! Cualquier consulta sobre capacitaciones, seguridad industrial o la plataforma, dime y con gusto te ayudo.",
-  ];
+    return {
+      text: `Encontrei treinamentos diretamente relacionados ao que você perguntou no nosso catálogo:\n\n${courseListText}\n\nVocê pode clicar em qualquer um deles para ver a ementa completa ou acessar o **Catálogo Geral** para ver todas as opções disponíveis!`,
+      suggestedActions: [
+        { label: "Ver Curso Sugerido", href: `/catalogo/${topCourses[0].id}` },
+        { label: "Ver Catálogo Completo", href: "/catalogo" },
+      ],
+      topic: "courses",
+    };
+  }
 
-  const fallbacks =
-    locale === "en" ? naturalFallbacksEn : locale === "es" ? naturalFallbacksEs : naturalFallbacksPt;
-
-  const chosen = fallbacks[Math.floor(Math.random() * fallbacks.length)];
-
+  // 3. Fallback inteligente e humanizado
   return {
-    text: chosen,
+    text: "Entendi o que você escreveu! Sou o Copiloto da RSS3 Treinamentos e posso te ajudar a encontrar qualquer curso no catálogo, explicar procedimentos industriais, normas regulamentadoras ou falar sobre seus certificados. O que você gostaria de explorar agora?",
     suggestedActions: [
-      { label: "Ver Cursos", href: "/catalogo" },
-      { label: "Meu Painel", href: "/dashboard" },
-      { label: "Desafios & Provas", href: "/desafios" },
+      { label: "Ver Catálogo de Cursos", href: "/catalogo" },
+      { label: "Consultar Certificados", href: "/certificados" },
+      { label: "Fazer Desafios Práticos", href: "/desafios" },
     ],
     topic: "general",
   };
 }
-

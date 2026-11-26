@@ -13,6 +13,7 @@ import { administracaoCourseData } from "./courses/administracao-course";
 import { nr12CourseData } from "./courses/nr12-course";
 import { periciaTrabalhistaCourseData } from "./courses/pericia-trabalhista-course";
 import { nr20CourseData } from "./courses/nr20-course";
+import { tubulacoesCourseData } from "./courses/tubulacoes-course";
 
 /**
  * Escolas Oficiais Ativas da RSS3 Soluções Industriais
@@ -122,6 +123,7 @@ export const DEMO_SCHOOLS: SchoolCategory[] = [
  * Contém exclusivamente o treinamento operacional real de Hidrojateamento de Alta Pressão.
  */
 export const DEMO_COURSES: CourseDemonstration[] = [
+  tubulacoesCourseData,
   {
     id: "c-hidrojato-seguranca",
     slug: "seguranca-operacional-em-hidrojateamento",
