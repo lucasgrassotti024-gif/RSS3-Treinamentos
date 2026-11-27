@@ -65,7 +65,7 @@ export const AI_QUICK_PROMPTS: QuickPrompt[] = [
 
 /**
  * Função inteligente que responde EXATAMENTE o que foi perguntado,
- * com respostas curtas, objetivas e diretas ao ponto, sem enrolação e sem textos gigantes pré-fabricados.
+ * com linguagem limpa, sem caracteres estranhos como asteriscos crus ou crases.
  */
 export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "es" = "pt-BR"): {
   text: string;
@@ -99,7 +99,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   // 3. Perguntas de identidade ("quem é você")
   if (/quem\s+(e|eh)\s+voce|qual\s+o?\s*seu\s+nome|o\s+que\s+voce\s+faz/i.test(normalized)) {
     return {
-      text: "Sou o Copiloto da RSS3 Treinamentos. Posso te ajudar a encontrar cursos, tirar dúvidas sobre normas técnicas e te orientar sobre certificados e uso do site.",
+      text: "Sou o Copiloto da RSS3 Treinamentos. Estou aqui para te ajudar a encontrar cursos, tirar dúvidas sobre normas técnicas e te orientar sobre certificados.",
       suggestedActions: [{ label: "Ver Catálogo", href: "/catalogo" }],
       topic: "general",
     };
@@ -109,7 +109,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   if (/onde.*(acho|estao|fica|encontro|vejo|tem).*(curso|treinamento|aula)/i.test(normalized) ||
       /(como|onde).*(achar|ver|acessar).*(curso|treinamento)/i.test(normalized)) {
     return {
-      text: "Você encontra todos os cursos no **Catálogo**, clicando em **Cursos** no menu superior (ou acessando `/catalogo`). Lá você pode filtrar por área e se inscrever em qualquer um.",
+      text: "Você encontra todos os cursos no Catálogo de Cursos no menu superior da página. Lá você pode filtrar por área e escolher qualquer treinamento para iniciar.",
       suggestedActions: [
         { label: "Acessar Catálogo de Cursos", href: "/catalogo" },
         { label: "Meu Painel", href: "/dashboard" },
@@ -133,7 +133,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
 
     if (foundCourse) {
       return {
-        text: `Sim! Temos o curso **${foundCourse.title["pt-BR"]}** (${foundCourse.workloadHours} horas). Você pode acessá-lo diretamente pelo link abaixo:`,
+        text: `Sim! Temos o curso de ${foundCourse.title["pt-BR"]} com carga horária de ${foundCourse.workloadHours} horas. Você pode abrir o curso diretamente no card abaixo:`,
         suggestedActions: [
           { label: `Acessar ${foundCourse.title["pt-BR"]}`, href: `/catalogo/${foundCourse.id}` },
           { label: "Ver Todos no Catálogo", href: "/catalogo" },
@@ -143,7 +143,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
       };
     } else {
       return {
-        text: `No momento não temos um curso exclusivo cadastrado para a **NR-${nrNumber}**. Os cursos de NRs disponíveis no catálogo atualmente incluem: NR-06, NR-10, NR-11, NR-12, NR-20 e NR-35.`,
+        text: `No momento não temos um curso exclusivo cadastrado para a NR-${nrNumber}. Os cursos de normas disponíveis no catálogo atualmente incluem: NR-06, NR-10, NR-11, NR-12, NR-20 e NR-35.`,
         suggestedActions: [{ label: "Ver Cursos de NRs Disponíveis", href: "/catalogo" }],
         topic: "courses",
       };
@@ -166,7 +166,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
 
       if (match) {
         return {
-          text: `Sim! Temos o curso **${match.title["pt-BR"]}** (${match.workloadHours} horas).`,
+          text: `Sim! Temos o treinamento de ${match.title["pt-BR"]} (${match.workloadHours} horas). Você pode acessá-lo logo abaixo:`,
           suggestedActions: [
             { label: "Acessar Curso", href: `/catalogo/${match.id}` },
             { label: "Ver Catálogo", href: "/catalogo" },
@@ -181,7 +181,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   // 7. Tubulações (NBR 6493)
   if (/tubula[cç]|nbr\s*6493|cor\s+de\s+tub/i.test(normalized)) {
     return {
-      text: "Temos o curso **Identificação de Tubulações: O que circula em cada uma e quais são seus riscos?** (8h), baseado na ABNT NBR 6493 e NR-26.\n\nAs cores principais são: **Vermelho** (Incêndio), **Verde** (Água), **Azul** (Ar comprimido), **Branco** (Vapor), **Alaranjado** (Químicos/Ácidos), **Amarelo** (Gases), **Alumínio/Preto** (Combustíveis) e **Marrom** (Efluentes).",
+      text: "Temos o curso Identificação de Tubulações: O que circula em cada uma e quais são seus riscos? (8 horas), baseado na ABNT NBR 6493 e NR-26.\n\nCores padronizadas de tubulação:\n• Vermelho: Combate a Incêndio\n• Verde: Água em geral\n• Azul: Ar comprimido\n• Branco: Vapor\n• Alaranjado: Produtos químicos e ácidos\n• Amarelo: Gases industriais\n• Alumínio e Preto: Combustíveis e óleos\n• Marrom: Efluentes e rejeitos",
       suggestedActions: [
         { label: "Acessar Curso de Tubulações", href: "/catalogo/c-identificacao-tubulacoes-fluidos-riscos" },
       ],
@@ -193,7 +193,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   // 8. Certificados
   if (/certificado|diploma|validar/i.test(normalized)) {
     return {
-      text: "Você pode ver e baixar seus certificados na aba **Certificados** do menu superior assim que concluir as aulas e a avaliação de cada curso (com nota mínima de 70%).",
+      text: "Você pode consultar e baixar seus certificados na aba Certificados do menu superior assim que concluir as aulas e a prova de cada curso com nota igual ou superior a 70%. Qualquer auditoria pode validar o documento digitando o código na página de Validação.",
       suggestedActions: [
         { label: "Ir para Certificados", href: "/certificados" },
         { label: "Validar Código Público", href: "/validar" },
@@ -205,7 +205,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   // 9. LOTO / Bloqueio
   if (/loto|bloqueio.*etiquetagem|lockout/i.test(normalized)) {
     return {
-      text: "O LOTO (Lockout/Tagout) é o procedimento de segurança da NR-12 para desligar, bloquear com cadeado e etiqueta individual, purgar energia residual e testar a energia zero antes de qualquer manutenção.",
+      text: "O LOTO (Lockout/Tagout) é o procedimento da NR-12 para desenergizar e bloquear equipamentos industriais com cadeado e etiqueta individual, garantindo o teste de energia zero antes de qualquer intervenção.",
       suggestedActions: [
         { label: "Ver Curso de NR-12", href: "/catalogo/c-nr12-seguranca-maquinas-equipamentos" },
       ],
@@ -224,7 +224,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
   if (matchingCourses.length > 0) {
     const firstCourse = matchingCourses[0];
     return {
-      text: `Encontrei o curso **${firstCourse.title["pt-BR"]}** (${firstCourse.workloadHours}h).`,
+      text: `Encontrei o treinamento de ${firstCourse.title["pt-BR"]} (${firstCourse.workloadHours} horas). Você pode conferir os detalhes no card a seguir:`,
       suggestedActions: [
         { label: "Abrir Curso", href: `/catalogo/${firstCourse.id}` },
         { label: "Ver Catálogo", href: "/catalogo" },
@@ -236,7 +236,7 @@ export function getLocalAIResponse(userText: string, locale: "pt-BR" | "en" | "e
 
   // 11. Resposta padrão curta quando a pergunta não for identificada
   return {
-    text: "Não encontrei uma resposta exata para essa dúvida. Você pode consultar diretamente o nosso **Catálogo de Cursos** no menu ou me dizer o nome específico da matéria que procura.",
+    text: "Não encontrei uma resposta exata para essa dúvida. Você pode navegar diretamente pelo Catálogo de Cursos no menu ou me dizer o tema específico que você procura.",
     suggestedActions: [
       { label: "Ver Catálogo de Cursos", href: "/catalogo" },
       { label: "Meu Painel", href: "/dashboard" },

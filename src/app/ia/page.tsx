@@ -699,8 +699,12 @@ export default function AssistantPage() {
                       {isUser ? "Você" : "Copiloto RSS3"}
                     </div>
 
-                    <div className="whitespace-pre-wrap break-words text-slate-100 text-sm">
-                      {msg.text}
+                    <div className="whitespace-pre-wrap break-words text-slate-100 text-sm leading-relaxed">
+                      {/* Remove asteriscos e crases crus para deixar o texto 100% natural e limpo */}
+                      {msg.text
+                        .replace(/\*\*(.*?)\*\*/g, "$1")
+                        .replace(/`(.*?)`/g, "$1")
+                        .replace(/\*(.*?)\*/g, "$1")}
                     </div>
 
                     {/* Cards Interativos Anexados pela IA (Cursos, MBAs, Certificados, Provas) */}
