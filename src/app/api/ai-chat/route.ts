@@ -306,6 +306,7 @@ PERSONALIDADE:
     return NextResponse.json({
       reply: localResult.text,
       suggestedActions: localResult.suggestedActions,
+      cardRequests: localResult.cardRequests || [],
       topic: localResult.topic,
       source: "local-knowledge-engine",
     });
