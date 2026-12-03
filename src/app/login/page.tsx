@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,7 +20,7 @@ import {
 } from "lucide-react";
 
 export default function LoginPage() {
-  const { setCurrentUser } = useApp();
+  const { setCurrentUser, locale } = useApp();
   const router = useRouter();
 
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -192,7 +194,7 @@ export default function LoginPage() {
                 : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
-            Entrar
+            <T>Entrar</T>
           </button>
           <button
             type="button"
@@ -207,7 +209,7 @@ export default function LoginPage() {
                 : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
-            Criar Conta
+            <T>Criar Conta</T>
           </button>
         </div>
 
@@ -232,7 +234,7 @@ export default function LoginPage() {
             <div className="space-y-1">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-slate-400" />
-                <span>Nome Completo</span>
+                <span><T>Nome Completo</T></span>
               </label>
               <input
                 type="text"
@@ -248,7 +250,7 @@ export default function LoginPage() {
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-slate-400" />
-              <span>E-mail Corporativo ou Pessoal</span>
+              <span><T>E-mail Corporativo ou Pessoal</T></span>
             </label>
             <input
               type="email"
@@ -264,14 +266,14 @@ export default function LoginPage() {
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-slate-400" />
-                <span>Senha de Acesso</span>
+                <span><T>Senha de Acesso</T></span>
               </label>
               {mode === "login" && (
                 <Link
                   href="/recuperar-senha"
                   className="text-[11px] text-blue-600 dark:text-blue-400 hover:text-orange-500 transition-colors font-medium"
                 >
-                  Esqueceu a senha?
+                  <T>Esqueceu a senha?</T>
                 </Link>
               )}
             </div>
@@ -281,7 +283,7 @@ export default function LoginPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Mínimo 6 dígitos"
+              placeholder={translateUi("Mínimo 6 dígitos", locale)}
               className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500 transition-all"
             />
           </div>

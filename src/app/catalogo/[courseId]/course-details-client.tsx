@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -229,10 +231,10 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
 
           <div className="space-y-1">
-            <span className="text-muted-foreground font-medium block">Certificação</span>
+            <span className="text-muted-foreground font-medium block"><T>Certificação</T></span>
             <div className="flex items-center gap-1.5 font-bold text-foreground text-sm">
               <Award className="w-4 h-4 text-amber-500" />
-              <span>Teórica c/ Hash</span>
+              <span><T>Teórica c/ Hash</T></span>
             </div>
           </div>
         </div>
@@ -257,7 +259,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   disabled
                   className="px-6 py-3 rounded-xl bg-slate-400 text-white font-semibold text-xs cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  <span>Entrar</span>
+                  <span><T>Entrar</T></span>
                 </button>
               );
             })()}
@@ -292,7 +294,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               title="Visualizar e exportar o Procedimento Operacional / Guia de Bolso formatado para campo em PDF"
             >
               <FileDown className="w-4 h-4 text-orange-600" />
-              <span>Guia de Campo (POP / PDF)</span>
+              <span><T>Guia de Campo (POP / PDF)</T></span>
             </button>
           </div>
 
@@ -344,7 +346,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             )}
             {course.mandatoryFor.length > 0 && (
               <div className="pt-2 border-t">
-                <strong className="text-foreground block mb-1">Cargos com Exigência Mandatória:</strong>
+                <strong className="text-foreground block mb-1"><T>Cargos com Exigência Mandatória:</T></strong>
                 <div className="flex flex-wrap gap-1.5">
                   {course.mandatoryFor.map((role) => (
                     <span key={role} className="px-2 py-0.5 rounded bg-secondary text-foreground font-medium text-[11px]">
@@ -546,7 +548,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-xs"
                       >
                         <Award className="w-4 h-4 text-orange-300" />
-                        <span>Fazer Avaliação</span>
+                        <span><T>Fazer Avaliação</T></span>
                       </Link>
                     ) : (
                       <div className="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 text-xs font-semibold select-none flex items-center gap-1.5 opacity-80">
@@ -561,7 +563,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
         ) : (
           <div className="p-8 text-center rounded-xl border bg-card text-muted-foreground text-xs">
-            Nenhum módulo detalhado cadastrado nesta versão demonstrativa.
+            <T>Nenhum módulo detalhado cadastrado nesta versão demonstrativa.</T>
           </div>
         )}
       </div>

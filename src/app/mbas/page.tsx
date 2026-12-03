@@ -1,4 +1,6 @@
 "use client";
+
+import { T } from "@/components/tr";
 import React from "react";
 import Link from "next/link";
 import { useApp } from "@/context/app-context";
@@ -27,13 +29,13 @@ export default function MbasPage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-2">
             <GraduationCap className="w-4 h-4" />
-            <span>Formação Executiva & Técnica Avançada</span>
+            <span><T>Formação Executiva & Técnica Avançada</T></span>
           </div>
           <h1 className="text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            MBAs e Programas Integrados
+            <T>MBAs e Programas Integrados</T>
           </h1>
           <p className="text-sm lg:text-base text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
-            Uma formação completa e organizada para o desenvolvimento de competências operacionais de alta criticidade, na sequência ideal para sua carreira.
+            <T>Uma formação completa e organizada para o desenvolvimento de competências operacionais de alta criticidade, na sequência ideal para sua carreira.</T>
           </p>
         </div>
       </div>
@@ -128,7 +130,7 @@ export default function MbasPage() {
                   <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/60">
                     <div className="flex items-center justify-between text-xs mb-1.5">
                       <span className="font-semibold text-slate-700 dark:text-slate-300">
-                        Progresso
+                        <T>Progresso</T>
                       </span>
                       <span className="font-bold text-slate-900 dark:text-white">
                         {progressPercent.toFixed(2).replace(".", ",")}%
@@ -147,7 +149,7 @@ export default function MbasPage() {
                         href={`/mbas/${mba.id}`}
                         className="inline-flex items-center justify-center font-bold text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors py-2 px-6 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/40"
                       >
-                        Acessar
+                        <T>Acessar</T>
                       </Link>
                     </div>
                   </div>

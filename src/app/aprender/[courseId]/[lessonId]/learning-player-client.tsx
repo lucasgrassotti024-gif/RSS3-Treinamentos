@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -337,7 +339,7 @@ export default function LearningPlayerClient({
               title="Abrir Procedimento Operacional / Guia de Campo em PDF"
             >
               <FileDown className="w-3.5 h-3.5 text-orange-600" />
-              <span className="hidden xl:inline">Guia POP (PDF)</span>
+              <span className="hidden xl:inline"><T>Guia POP (PDF)</T></span>
             </button>
 
             {/* Botão Modo Foco / Modo Teatro */}
@@ -359,12 +361,12 @@ export default function LearningPlayerClient({
               {focusMode ? (
                 <>
                   <Minimize2 className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline">Sair do Foco</span>
+                  <span className="hidden xl:inline"><T>Sair do Foco</T></span>
                 </>
               ) : (
                 <>
                   <Maximize2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                  <span className="hidden xl:inline">Modo Foco</span>
+                  <span className="hidden xl:inline"><T>Modo Foco</T></span>
                 </>
               )}
             </button>
@@ -664,14 +666,14 @@ export default function LearningPlayerClient({
                 {/* ETAPA FINAL: CONCLUSÃO E CERTIFICADO NO CURRÍCULO */}
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-1.5">
                   <div className="text-3xs font-bold uppercase tracking-wider text-slate-400 px-2 flex items-center justify-between">
-                    <span>Certificação</span>
+                    <span><T>Certificação</T></span>
                     {canIssueCertificate ? (
                       <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" /> Liberado
+                        <CheckCircle2 className="w-3 h-3" /> <T>Liberado</T>
                       </span>
                     ) : (
                       <span className="text-amber-600 font-semibold flex items-center gap-1">
-                        <Lock className="w-3 h-3" /> Requisitos
+                        <Lock className="w-3 h-3" /> <T>Requisitos</T>
                       </span>
                     )}
                   </div>
@@ -697,7 +699,7 @@ export default function LearningPlayerClient({
                       <div className={`font-semibold text-xs truncate ${
                         lessonId === "conclusao-e-certificado" ? "text-white" : ""
                       }`}>
-                        Conclusão & Certificado
+                        <T>Conclusão & Certificado</T>
                       </div>
                       <div className={`text-3xs ${
                         lessonId === "conclusao-e-certificado" ? "text-blue-100" : "text-slate-500 dark:text-slate-400"
@@ -726,10 +728,10 @@ export default function LearningPlayerClient({
               <div className="pb-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                 <div>
                   <span className="text-2xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-md">
-                    Etapa Final
+                    <T>Etapa Final</T>
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-                    Conclusão do Treinamento & Certificação
+                    <T>Conclusão do Treinamento & Certificação</T>
                   </h2>
                 </div>
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -741,7 +743,7 @@ export default function LearningPlayerClient({
               <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                    Requisitos para Conclusão e Certificado
+                    <T>Requisitos para Conclusão e Certificado</T>
                   </h3>
                   <span className={`text-xs font-bold px-3 py-1 rounded-full ${
                     canIssueCertificate
@@ -767,7 +769,7 @@ export default function LearningPlayerClient({
                       )}
                       <div>
                         <div className="font-bold text-xs sm:text-sm">
-                          100% das Aulas Teóricas Concluídas
+                          <T>100% das Aulas Teóricas Concluídas</T>
                         </div>
                         <div className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
                           {progressRecord.completedLessonIds.length} de {realLessons.length} aulas finalizadas
@@ -776,7 +778,7 @@ export default function LearningPlayerClient({
                     </div>
                     {!allRealLessonsCompleted && (
                       <span className="text-2xs font-semibold text-amber-600 dark:text-amber-400">
-                        Pendente
+                        <T>Pendente</T>
                       </span>
                     )}
                   </div>
@@ -796,7 +798,7 @@ export default function LearningPlayerClient({
                         )}
                         <div>
                           <div className="font-bold text-xs sm:text-sm">
-                            Avaliação Teórica Final (Aproveitamento ≥ 70%)
+                            <T>Avaliação Teórica Final (Aproveitamento ≥ 70%)</T>
                           </div>
                           <div className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {progressRecord.examScore !== undefined
@@ -825,10 +827,10 @@ export default function LearningPlayerClient({
                       </div>
                       <div>
                         <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                          Parabéns! Você completou com sucesso este treinamento.
+                          <T>Parabéns! Você completou com sucesso este treinamento.</T>
                         </h4>
                         <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                          Seu certificado oficial de conclusão do conteúdo teórico da RSS3 está pronto para emissão e validação com o seu nome cadastrado.
+                          <T>Seu certificado oficial de conclusão do conteúdo teórico da RSS3 está pronto para emissão e validação com o seu nome cadastrado.</T>
                         </p>
                       </div>
                     </div>
@@ -840,7 +842,7 @@ export default function LearningPlayerClient({
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
                       >
                         <ShieldCheck className="w-4 h-4" />
-                        <span>Emitir / Visualizar Certificado</span>
+                        <span><T>Emitir / Visualizar Certificado</T></span>
                       </button>
 
                       <Link
@@ -848,7 +850,7 @@ export default function LearningPlayerClient({
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-colors"
                       >
                         <ArrowLeft className="w-4 h-4" />
-                        <span>Terminar e Voltar ao Catálogo</span>
+                        <span><T>Terminar e Voltar ao Catálogo</T></span>
                       </Link>
                     </div>
                   </div>
@@ -856,10 +858,10 @@ export default function LearningPlayerClient({
                   <div className="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-3">
                     <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
                       <Lock className="w-4 h-4 text-amber-600" />
-                      <span>Certificado Bloqueado</span>
+                      <span><T>Certificado Bloqueado</T></span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      Para desbloquear o seu certificado de conclusão, você precisa concluir todas as aulas do curso e obter nota igual ou superior a 70% na avaliação final teórica.
+                      <T>Para desbloquear o seu certificado de conclusão, você precisa concluir todas as aulas do curso e obter nota igual ou superior a 70% na avaliação final teórica.</T>
                     </p>
                     <div className="pt-2 flex flex-wrap gap-2">
                       {!allRealLessonsCompleted && realLessons[0] && (
@@ -867,7 +869,7 @@ export default function LearningPlayerClient({
                           href={`/aprender/${courseId}/${realLessons.find((l) => !progressRecord.completedLessonIds.includes(l.id))?.id || realLessons[0].id}`}
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
                         >
-                          <span>Continuar Aulas Pendentes</span>
+                          <span><T>Continuar Aulas Pendentes</T></span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </Link>
                       )}
@@ -877,7 +879,7 @@ export default function LearningPlayerClient({
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors"
                         >
                           <Award className="w-3.5 h-3.5" />
-                          <span>Fazer Prova Final</span>
+                          <span><T>Fazer Prova Final</T></span>
                         </Link>
                       )}
                     </div>
@@ -892,14 +894,14 @@ export default function LearningPlayerClient({
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  <span>Aula Anterior</span>
+                  <span><T>Aula Anterior</T></span>
                 </Link>
 
                 <Link
                   href={`/catalogo/${courseId}`}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
                 >
-                  <span>Terminar Curso</span>
+                  <span><T>Terminar Curso</T></span>
                   <CheckCircle2 className="w-4 h-4" />
                 </Link>
               </div>
@@ -916,7 +918,7 @@ export default function LearningPlayerClient({
                         <span>•</span>
                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
-                          Concluída
+                          <T>Concluída</T>
                         </span>
                       </>
                     )}
@@ -924,7 +926,7 @@ export default function LearningPlayerClient({
 
                   {focusMode && (
                     <span className="text-2xs font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                      Modo Foco Ativo
+                      <T>Modo Foco Ativo</T>
                     </span>
                   )}
                 </div>
@@ -945,7 +947,7 @@ export default function LearningPlayerClient({
                     }`}
                   >
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Conteúdo da Aula</span>
+                    <span><T>Conteúdo da Aula</T></span>
                   </button>
 
                   <button
@@ -958,7 +960,7 @@ export default function LearningPlayerClient({
                     }`}
                   >
                     <StickyNote className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Caderno de Anotações</span>
+                    <span><T>Caderno de Anotações</T></span>
                     {noteText && (
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                     )}
@@ -974,7 +976,7 @@ export default function LearningPlayerClient({
                     }`}
                   >
                     <Paperclip className="w-3.5 h-3.5 text-blue-500" />
-                    <span>Materiais de Apoio</span>
+                    <span><T>Materiais de Apoio</T></span>
                   </button>
                 </div>
               </div>
@@ -986,10 +988,10 @@ export default function LearningPlayerClient({
                     <StickyNote className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                        Caderno Digital do Aluno
+                        <T>Caderno Digital do Aluno</T>
                       </h4>
                       <p className="text-2xs sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                        Suas anotações são salvas automaticamente vinculadas a esta aula para consultas e revisões durante o trabalho de campo.
+                        <T>Suas anotações são salvas automaticamente vinculadas a esta aula para consultas e revisões durante o trabalho de campo.</T>
                       </p>
                     </div>
                   </div>
@@ -998,7 +1000,7 @@ export default function LearningPlayerClient({
                     <textarea
                       value={noteText}
                       onChange={(e) => setNoteText(e.target.value)}
-                      placeholder="Escreva aqui seus pontos de atenção, dúvidas, procedimentos de campo ou termos importantes desta aula..."
+                      placeholder={translateUi("Escreva aqui seus pontos de atenção, dúvidas, procedimentos de campo ou termos importantes desta aula...", locale)}
                       rows={10}
                       className="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm leading-relaxed text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-shadow"
                     />
@@ -1007,7 +1009,7 @@ export default function LearningPlayerClient({
                       <span className="text-2xs text-slate-400">
                         {noteSaved ? (
                           <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Anotação salva com sucesso!
+                            <CheckCircle2 className="w-3.5 h-3.5" /> <T>Anotação salva com sucesso!</T>
                           </span>
                         ) : (
                           "Clique em salvar para guardar suas anotações"
@@ -1020,7 +1022,7 @@ export default function LearningPlayerClient({
                         className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer"
                       >
                         <Save className="w-3.5 h-3.5" />
-                        <span>Salvar Anotação</span>
+                        <span><T>Salvar Anotação</T></span>
                       </button>
                     </div>
                   </div>
@@ -1034,10 +1036,10 @@ export default function LearningPlayerClient({
                     <Paperclip className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                     <div>
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                        Documentos, Procedimentos e Materiais Complementares
+                        <T>Documentos, Procedimentos e Materiais Complementares</T>
                       </h4>
                       <p className="text-2xs sm:text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                        Arquivos técnicos, modelos de checklist e documentações regulatórias de apoio para download.
+                        <T>Arquivos técnicos, modelos de checklist e documentações regulatórias de apoio para download.</T>
                       </p>
                     </div>
                   </div>
@@ -1051,10 +1053,10 @@ export default function LearningPlayerClient({
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                            Procedimento Operacional Padrão (POP-RSS3)
+                            <T>Procedimento Operacional Padrão (POP-RSS3)</T>
                           </div>
                           <div className="text-2xs text-slate-400">
-                            PDF Oficial • Ementa e Diretrizes Técnicas • 1.8 MB
+                            <T>PDF Oficial • Ementa e Diretrizes Técnicas • 1.8 MB</T>
                           </div>
                         </div>
                       </div>
@@ -1065,7 +1067,7 @@ export default function LearningPlayerClient({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Baixar / Imprimir</span>
+                        <span><T>Baixar / Imprimir</T></span>
                       </button>
                     </div>
 
@@ -1076,10 +1078,10 @@ export default function LearningPlayerClient({
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                            Checklist de Inspeção e Segurança Operacional
+                            <T>Checklist de Inspeção e Segurança Operacional</T>
                           </div>
                           <div className="text-2xs text-slate-400">
-                            Documento Demonstrativo de Auditoria • 850 KB
+                            <T>Documento Demonstrativo de Auditoria • 850 KB</T>
                           </div>
                         </div>
                       </div>
@@ -1090,7 +1092,7 @@ export default function LearningPlayerClient({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Baixar / Imprimir</span>
+                        <span><T>Baixar / Imprimir</T></span>
                       </button>
                     </div>
                   </div>
@@ -1156,11 +1158,11 @@ export default function LearningPlayerClient({
                     <div className="flex items-center gap-3">
                       <FileText className="w-5 h-5 text-blue-600" />
                       <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
-                        Procedimento Operacional Padronizado (POP-RSS3-04)
+                        <T>Procedimento Operacional Padronizado (POP-RSS3-04)</T>
                       </span>
                     </div>
                     <span className="text-xs font-semibold text-slate-400 uppercase">
-                      Material Demonstrativo
+                      <T>Material Demonstrativo</T>
                     </span>
                   </div>
                 </div>
@@ -1191,7 +1193,7 @@ export default function LearningPlayerClient({
                   {/* 1. OBJETIVO DE APRENDIZAGEM - Minimalista e elegante */}
                   {lessonContent.objective && (
                     <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-blue-950/30 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                      <span className="font-bold text-blue-900 dark:text-blue-300 mr-1.5">Objetivo:</span>
+                      <span className="font-bold text-blue-900 dark:text-blue-300 mr-1.5"><T>Objetivo:</T></span>
                       <span>{lessonContent.objective[langKey] || lessonContent.objective["pt-BR"]}</span>
                     </div>
                   )}
@@ -1214,7 +1216,7 @@ export default function LearningPlayerClient({
                           </h4>
                         </div>
                         <span className="text-3xs uppercase font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 self-start sm:self-auto">
-                          Diagrama Técnico Didático
+                          <T>Diagrama Técnico Didático</T>
                         </span>
                       </div>
 
@@ -1248,7 +1250,7 @@ export default function LearningPlayerClient({
                   {lessonContent.table && (
                     <div className="space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Matriz Conceitual / Padrão Comparativo
+                        <T>Matriz Conceitual / Padrão Comparativo</T>
                       </h4>
                       <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
                         <table className="w-full text-left text-xs">
@@ -1286,13 +1288,13 @@ export default function LearningPlayerClient({
                       </div>
                       <div className="space-y-3 text-xs sm:text-sm">
                         <div className="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-900/40">
-                          <span className="font-bold block text-slate-900 dark:text-white mb-1">Cenário Observado:</span>
+                          <span className="font-bold block text-slate-900 dark:text-white mb-1"><T>Cenário Observado:</T></span>
                           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                             {lessonContent.practicalExample.scenario[langKey] || lessonContent.practicalExample.scenario["pt-BR"]}
                           </p>
                         </div>
                         <div className="p-3.5 rounded-xl bg-amber-100/50 dark:bg-amber-900/20 border border-amber-200/50 dark:border-amber-900/40">
-                          <span className="font-bold block text-amber-900 dark:text-amber-200 mb-1">Análise e Ação Aplicada:</span>
+                          <span className="font-bold block text-amber-900 dark:text-amber-200 mb-1"><T>Análise e Ação Aplicada:</T></span>
                           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                             {lessonContent.practicalExample.analysis[langKey] || lessonContent.practicalExample.analysis["pt-BR"]}
                           </p>
@@ -1310,7 +1312,7 @@ export default function LearningPlayerClient({
                           <span>{lessonContent.checklist.title[langKey] || lessonContent.checklist.title["pt-BR"]}</span>
                         </h4>
                         <span className="text-2xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-medium">
-                          Interativo • Local
+                          <T>Interativo • Local</T>
                         </span>
                       </div>
 
@@ -1354,7 +1356,7 @@ export default function LearningPlayerClient({
                     <div className="p-5 rounded-2xl bg-red-50/40 dark:bg-red-950/20 border border-red-200/60 dark:border-red-900/40 space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-400 flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-                        <span>Erros Comuns e Cuidados Operacionais</span>
+                        <span><T>Erros Comuns e Cuidados Operacionais</T></span>
                       </h4>
                       <ul className="space-y-2">
                         {lessonContent.commonMistakes.map((err, eIdx) => (
@@ -1372,7 +1374,7 @@ export default function LearningPlayerClient({
                     <div className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <BookmarkCheck className="w-4 h-4 text-emerald-600" />
-                        <span>Resumo e Pontos Principais da Aula</span>
+                        <span><T>Resumo e Pontos Principais da Aula</T></span>
                       </h4>
                       <ul className="space-y-2">
                         {lessonContent.summaryPoints.map((pt, pIdx) => (
@@ -1390,10 +1392,10 @@ export default function LearningPlayerClient({
                     <div className="p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/60 dark:border-indigo-900/40 space-y-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-300 flex items-center gap-2">
                         <HelpCircle className="w-4 h-4 text-indigo-600 shrink-0" />
-                        <span>Perguntas para Reflexão Individual e Diálogo de Equipe</span>
+                        <span><T>Perguntas para Reflexão Individual e Diálogo de Equipe</T></span>
                       </h4>
                       <p className="text-2xs text-slate-500 dark:text-slate-400">
-                        Exercício reflexivo sem nota ou correção automática nesta fase demonstrativa.
+                        <T>Exercício reflexivo sem nota ou correção automática nesta fase demonstrativa.</T>
                       </p>
                       <div className="space-y-2.5 mt-2">
                         {lessonContent.reflectionQuestions.map((q, qIdx) => (
@@ -1415,7 +1417,7 @@ export default function LearningPlayerClient({
                 <div className="p-6 rounded-2xl bg-amber-500/10 border-2 border-amber-500/30 dark:border-amber-500/20 space-y-4">
                   <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-amber-500" />
-                    <span>Desafio de Lógica & Tomada de Decisão Operacional</span>
+                    <span><T>Desafio de Lógica & Tomada de Decisão Operacional</T></span>
                   </div>
 
                   <div>

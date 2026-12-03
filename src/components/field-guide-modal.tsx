@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useRef } from "react";
 import { CourseDemonstration, Locale } from "@/types";
 import {
@@ -47,7 +49,7 @@ export default function FieldGuideModal({
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold shadow-lg transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
-          <span>Salvar Guia em PDF / Imprimir</span>
+          <span><T>Salvar Guia em PDF / Imprimir</T></span>
         </button>
         <button
           onClick={onClose}
@@ -81,7 +83,7 @@ export default function FieldGuideModal({
                   {title}
                 </h1>
                 <p className="text-xs text-slate-600 font-medium">
-                  RSS3 Soluções Industriais LTDA. • Operações Industriais Críticas
+                  <T>RSS3 Soluções Industriais LTDA. • Operações Industriais Críticas</T>
                 </p>
               </div>
             </div>
@@ -98,7 +100,7 @@ export default function FieldGuideModal({
               </div>
               <div className="text-emerald-700 font-bold flex items-center sm:justify-end gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Uso Autorizado em Campo</span>
+                <span><T>Uso Autorizado em Campo</T></span>
               </div>
             </div>
           </div>
@@ -107,10 +109,10 @@ export default function FieldGuideModal({
           <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed space-y-1 print:border-slate-400">
             <div className="font-bold flex items-center gap-1.5 text-amber-900">
               <AlertTriangle className="w-4 h-4 text-amber-600" />
-              <span>Diretrizes de Campo & Conformidade Operacional</span>
+              <span><T>Diretrizes de Campo & Conformidade Operacional</T></span>
             </div>
             <p className="text-[11px] text-slate-700">
-              Este guia serve como material de consulta rápida e instrução de trabalho (POP) para o colaborador durante a execução dos serviços industriais. Não substitui o cumprimento rigoroso da Permissão de Trabalho (PT), Análise Preliminar de Risco (APR), uso de EPIs e ASO vigente.
+              <T>Este guia serve como material de consulta rápida e instrução de trabalho (POP) para o colaborador durante a execução dos serviços industriais. Não substitui o cumprimento rigoroso da Permissão de Trabalho (PT), Análise Preliminar de Risco (APR), uso de EPIs e ASO vigente.</T>
             </p>
           </div>
 
@@ -118,7 +120,7 @@ export default function FieldGuideModal({
           <div className="space-y-6">
             <h2 className="text-base font-extrabold text-blue-950 uppercase tracking-wider flex items-center gap-2 border-b pb-2">
               <BookOpen className="w-4 h-4 text-orange-500" />
-              <span>Módulos Técnicos e Diretrizes Práticas</span>
+              <span><T>Módulos Técnicos e Diretrizes Práticas</T></span>
             </h2>
 
             {allModules.map((module, modIdx) => (
@@ -152,7 +154,7 @@ export default function FieldGuideModal({
 
                         {detail?.objective && (
                           <p className="text-[11px] text-slate-700 leading-relaxed italic bg-slate-50 p-2 rounded border border-slate-100">
-                            <strong>Objetivo Operacional:</strong> {detail.objective[locale] || detail.objective["pt-BR"]}
+                            <strong><T>Objetivo Operacional:</T></strong> {detail.objective[locale] || detail.objective["pt-BR"]}
                           </p>
                         )}
 
@@ -174,7 +176,7 @@ export default function FieldGuideModal({
                         {detail?.summaryPoints && detail.summaryPoints.length > 0 && (
                           <div className="space-y-1 pt-1">
                             <span className="text-[11px] font-bold text-slate-800">
-                              Pontos de Atenção Obrigatória:
+                              <T>Pontos de Atenção Obrigatória:</T>
                             </span>
                             <ul className="list-disc list-inside text-[11px] text-slate-600 pl-2 space-y-0.5">
                               {detail.summaryPoints.map((pt, pIdx) => (
@@ -223,9 +225,9 @@ export default function FieldGuideModal({
           <div className="pt-6 border-t-2 border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-2xs text-slate-500">
             <div>
               <p className="font-bold text-slate-800">
-                RSS3 Treinamentos • Sistema Integrado de Gestão e Segurança
+                <T>RSS3 Treinamentos • Sistema Integrado de Gestão e Segurança</T>
               </p>
-              <p>Documento técnico liberado para consulta off-line e treinamento em frente de serviço.</p>
+              <p><T>Documento técnico liberado para consulta off-line e treinamento em frente de serviço.</T></p>
             </div>
             <div className="text-right font-mono font-bold text-slate-800 shrink-0">
               REV. 2026-CMPC-RSS3

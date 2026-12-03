@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { CertificateDemonstration } from "@/types";
@@ -114,7 +116,7 @@ export default function CertificateModal({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-lg transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
-          <span>Imprimir</span>
+          <span><T>Imprimir</T></span>
         </button>
         <button
           onClick={onClose}
@@ -148,10 +150,10 @@ export default function CertificateModal({
               </div>
               <div>
                 <h3 className="font-extrabold text-base tracking-tight text-slate-900">
-                  RSS3 Soluções Industriais LTDA.
+                  <T>RSS3 Soluções Industriais LTDA.</T>
                 </h3>
                 <p className="text-xs text-slate-500 font-medium">
-                  Portal Corporativo de Treinamentos Técnicos e Segurança Operacional
+                  <T>Portal Corporativo de Treinamentos Técnicos e Segurança Operacional</T>
                 </p>
               </div>
             </div>
@@ -171,7 +173,7 @@ export default function CertificateModal({
           <div className="my-8 text-center space-y-6">
             <div className="space-y-1">
               <span className="text-xs font-bold tracking-widest uppercase text-blue-600">
-                Certificado de Conclusão Teórica
+                <T>Certificado de Conclusão Teórica</T>
               </span>
               <h1 className="text-2xl sm:text-4xl font-serif font-bold text-slate-900">
                 CERTIFICAMOS QUE
@@ -212,11 +214,11 @@ export default function CertificateModal({
             {/* Aviso Obrigatório de Conformidade Regulatória e Validade de Reciclagem (AGENTS.md) */}
             <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-3xs sm:text-2xs text-left max-w-2xl mx-auto leading-relaxed space-y-1">
               <div>
-                <strong>Aviso de Conformidade Regulatória (NRs):</strong> Este certificado comprova a conclusão da etapa teórica e domínio dos procedimentos operacionais da disciplina. Habilitações operacionais formais para trabalho de alto risco (ex: NR-35, NR-33, NR-10) exigem complementação prática presencial validada por instrutor credenciado e ASO vigente.
+                <strong><T>Aviso de Conformidade Regulatória (NRs):</T></strong> <T>Este certificado comprova a conclusão da etapa teórica e domínio dos procedimentos operacionais da disciplina. Habilitações operacionais formais para trabalho de alto risco (ex: NR-35, NR-33, NR-10) exigem complementação prática presencial validada por instrutor credenciado e ASO vigente.</T>
               </div>
               <div className="text-[11px] font-semibold text-amber-800 pt-1 border-t border-amber-200/80 flex items-center justify-between">
-                <span>Prazo Recomendado de Reciclagem Periódica: <strong>Bienal (24 Meses)</strong></span>
-                <span>Validade Teórica Sugerida: <strong>{new Date(new Date(certificate.issuedAt).setFullYear(new Date(certificate.issuedAt).getFullYear() + 2)).toLocaleDateString("pt-BR")}</strong></span>
+                <span><T>Prazo Recomendado de Reciclagem Periódica:</T> <strong><T>Bienal (24 Meses)</T></strong></span>
+                <span><T>Validade Teórica Sugerida:</T> <strong>{new Date(new Date(certificate.issuedAt).setFullYear(new Date(certificate.issuedAt).getFullYear() + 2)).toLocaleDateString("pt-BR")}</strong></span>
               </div>
             </div>
           </div>
@@ -231,14 +233,14 @@ export default function CertificateModal({
                 Código Canônico: <span className="font-mono font-bold text-slate-800">{certificate.validationCode}</span>
               </p>
               <p className="text-3xs text-slate-400 mt-1">
-                Autenticado via SHA-256 canônico • RSS3 Treinamentos
+                <T>Autenticado via SHA-256 canônico • RSS3 Treinamentos</T>
               </p>
             </div>
 
             <div className="flex items-center gap-6">
               <div className="text-center">
                 <div className="w-40 border-b border-slate-800 mb-1"></div>
-                <p className="text-2xs font-bold text-slate-800">Coordenação Pedagógica</p>
+                <p className="text-2xs font-bold text-slate-800"><T>Coordenação Pedagógica</T></p>
                 <p className="text-3xs text-slate-500">RSS3 Treinamentos</p>
               </div>
 

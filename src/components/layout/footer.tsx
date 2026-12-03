@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,12 +34,12 @@ export function Footer() {
             className="text-primary hover:underline font-semibold flex items-center gap-1"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Validar Certificado</span>
+            <span><T>Validar Certificado</T></span>
           </Link>
           <span>•</span>
-          <span>Ambiente de Demonstração Técnico</span>
+          <span><T>Ambiente de Demonstração Técnico</T></span>
           <span>•</span>
-          <span>Fase 1: Fundação</span>
+          <span><T>Fase 1: Fundação</T></span>
           <span>•</span>
           <span>© 2026 RSS3</span>
         </div>

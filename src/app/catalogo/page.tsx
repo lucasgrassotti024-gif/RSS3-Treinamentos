@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useMemo, useState, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -199,13 +201,13 @@ export default function CatalogPage() {
       <div className="space-y-1.5">
         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300 text-xs font-bold">
           <ShieldCheck className="w-3.5 h-3.5 text-orange-500" />
-          <span>Vitrine Corporativa • RSS3 Soluções Industriais</span>
+          <span><T>Vitrine Corporativa • RSS3 Soluções Industriais</T></span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t.catalog.title}
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Navegue pelas fileiras temáticas de cursos industriais ou busque por código e norma.
+          <T>Navegue pelas fileiras temáticas de cursos industriais ou busque por código e norma.</T>
         </p>
       </div>
 
@@ -239,7 +241,7 @@ export default function CatalogPage() {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar por nome ou sigla (ex: NR-10)..."
+            placeholder={translateUi("Buscar por nome ou sigla (ex: NR-10)...", locale)}
             className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
           {searchTerm && (
@@ -293,7 +295,7 @@ export default function CatalogPage() {
                 className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>Restaurar todas as fileiras</span>
+                <span><T>Restaurar todas as fileiras</T></span>
               </button>
             )}
           </div>
@@ -313,7 +315,7 @@ export default function CatalogPage() {
             <div className="p-12 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
               <Search className="w-8 h-8 text-slate-400 mx-auto" />
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Nenhum treinamento encontrado com esse critério.
+                <T>Nenhum treinamento encontrado com esse critério.</T>
               </p>
               <button
                 onClick={() => {
@@ -322,7 +324,7 @@ export default function CatalogPage() {
                 }}
                 className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
               >
-                Limpar busca e filtros
+                <T>Limpar busca e filtros</T>
               </button>
             </div>
           )}

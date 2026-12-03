@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { CourseDemonstration } from "@/types";
@@ -500,7 +502,7 @@ export function FM2SCourseCard({
               onClick={() => setDropdownOpen((prev) => !prev)}
               className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors border border-slate-200/80 dark:border-slate-700/80 cursor-pointer"
             >
-              <span>Conteúdo</span>
+              <span><T>Conteúdo</T></span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${
                   dropdownOpen ? "rotate-180" : ""
@@ -512,7 +514,7 @@ export function FM2SCourseCard({
             {dropdownOpen && (
               <div className="absolute right-0 bottom-full mb-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-3.5 z-30 animate-in fade-in zoom-in-95 duration-150 text-left">
                 <p className="text-xs font-bold text-slate-900 dark:text-white mb-1.5">
-                  Ementa & Conteúdo:
+                  <T>Ementa & Conteúdo:</T>
                 </p>
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 mb-2 leading-relaxed line-clamp-3">
                   {course.description[locale]}
@@ -529,7 +531,7 @@ export function FM2SCourseCard({
                   {progressPercent === 100 && (
                     <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
                       <CheckCircle2 className="w-3 h-3" />
-                      <span>Curso Concluído</span>
+                      <span><T>Curso Concluído</T></span>
                     </div>
                   )}
                 </div>

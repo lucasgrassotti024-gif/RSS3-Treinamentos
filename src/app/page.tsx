@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -103,7 +105,7 @@ export default function HomePage() {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-900/60 text-orange-700 dark:text-orange-400 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-              <span>Ambiente Oficial de Capacitação RSS3</span>
+              <span><T>Ambiente Oficial de Capacitação RSS3</T></span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {currentUser
@@ -134,7 +136,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition-all shadow-md active:scale-95 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Explorar Cursos</span>
+                <span><T>Explorar Cursos</T></span>
               </Link>
             )}
 
@@ -142,7 +144,7 @@ export default function HomePage() {
               href="/catalogo"
               className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-card hover:bg-muted text-foreground text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
-              <span>Ver Catálogo Completo</span>
+              <span><T>Ver Catálogo Completo</T></span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -159,10 +161,10 @@ export default function HomePage() {
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Continuar Estudando
+                  <T>Continuar Estudando</T>
                 </h2>
                 <p className="text-xs text-muted-foreground">
-                  Seus treinamentos iniciados aguardando conclusão
+                  <T>Seus treinamentos iniciados aguardando conclusão</T>
                 </p>
               </div>
             </div>
@@ -201,10 +203,10 @@ export default function HomePage() {
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Meus Treinamentos Favoritos
+                <T>Meus Treinamentos Favoritos</T>
               </h2>
               <p className="text-xs text-muted-foreground">
-                Cursos que você salvou para estudar ou consultar
+                <T>Cursos que você salvou para estudar ou consultar</T>
               </p>
             </div>
           </div>
@@ -239,10 +241,10 @@ export default function HomePage() {
               <Bookmark className="w-5 h-5" />
             </div>
             <p className="text-xs font-semibold text-foreground">
-              Você ainda não favoritou nenhum curso
+              <T>Você ainda não favoritou nenhum curso</T>
             </p>
             <p className="text-xs text-muted-foreground max-w-md mx-auto">
-              Clique no ícone de estrela nos cards de qualquer treinamento para adicioná-lo à sua lista de acesso rápido.
+              <T>Clique no ícone de estrela nos cards de qualquer treinamento para adicioná-lo à sua lista de acesso rápido.</T>
             </p>
           </div>
         )}
@@ -256,14 +258,14 @@ export default function HomePage() {
               GRADE DE ESPECIALIZAÇÃO RSS3
             </span>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
-              Explorar Treinamentos
+              <T>Explorar Treinamentos</T>
             </h2>
           </div>
           <Link
             href="/catalogo"
             className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-orange-500 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <span>Ir para o Catálogo com Filtros Avançados</span>
+            <span><T>Ir para o Catálogo com Filtros Avançados</T></span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

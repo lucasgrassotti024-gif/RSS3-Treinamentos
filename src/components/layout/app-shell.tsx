@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -162,11 +164,11 @@ export function AppShell({ children }: AppShellProps) {
                     RSS3
                   </span>
                   <span className="font-semibold text-base tracking-tight text-orange-600 dark:text-orange-400">
-                    Treinamentos
+                    <T>Treinamentos</T>
                   </span>
                 </div>
                 <span className="text-[10px] text-slate-400 uppercase font-medium tracking-wider -mt-0.5 truncate">
-                  Soluções Industriais
+                  <T>Soluções Industriais</T>
                 </span>
               </div>
             </Link>
@@ -201,7 +203,7 @@ export function AppShell({ children }: AppShellProps) {
           <div>
             {(!collapsed || mobileOpen) && (
               <span className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                Navegação
+                <T>Navegação</T>
               </span>
             )}
             <nav className="space-y-1">
@@ -281,7 +283,7 @@ export function AppShell({ children }: AppShellProps) {
                   className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-2xs font-semibold transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Sair da conta</span>
+                  <span><T>Sair da conta</T></span>
                 </button>
               )}
             </div>
@@ -317,10 +319,10 @@ export function AppShell({ children }: AppShellProps) {
             {/* Identificação Institucional Desktop */}
             <div className="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
               <span className="font-semibold text-slate-900 dark:text-white">
-                RSS3 Soluções Industriais
+                <T>RSS3 Soluções Industriais</T>
               </span>
               <span>•</span>
-              <span>Plataforma Corporativa de Capacitação</span>
+              <span><T>Plataforma Corporativa de Capacitação</T></span>
             </div>
           </div>
 
@@ -346,7 +348,7 @@ export function AppShell({ children }: AppShellProps) {
               ) : (
                 <>
                   <WifiOff className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                  <span>Modo Offline</span>
+                  <span><T>Modo Offline</T></span>
                 </>
               )}
             </div>
@@ -373,8 +375,8 @@ export function AppShell({ children }: AppShellProps) {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              title="Alternar tema visual"
-              aria-label="Alternar tema visual"
+              title={translateUi("Alternar tema visual", locale)}
+              aria-label={translateUi("Alternar tema visual", locale)}
             >
               {/* No tema claro (sem .dark no html), o Moon fica visível e o Sun escondido. No tema escuro (.dark), o Sun fica visível */}
               <Moon className="w-4 h-4 text-slate-700 block dark:hidden" />

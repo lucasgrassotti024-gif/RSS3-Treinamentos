@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
@@ -61,7 +63,7 @@ export default function MbaDetailPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white mb-4 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Voltar para todos os MBAs
+            <T>Voltar para todos os MBAs</T>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -80,12 +82,12 @@ export default function MbaDetailPage() {
 
             <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shrink-0">
               <div className="text-right">
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Carga Total</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium"><T>Carga Total</T></p>
                 <p className="text-base font-extrabold text-slate-900 dark:text-white">{mba.totalHours} Horas</p>
               </div>
               <div className="h-8 w-px bg-slate-200 dark:bg-slate-700" />
               <div className="text-right">
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Cursos</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium"><T>Cursos</T></p>
                 <p className="text-base font-extrabold text-slate-900 dark:text-white">{mba.courses.length} Etapas</p>
               </div>
             </div>
@@ -185,7 +187,7 @@ export default function MbaDetailPage() {
                             href={courseTargetUrl}
                             className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 py-1.5 px-3 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
                           >
-                            Acessar
+                            <T>Acessar</T>
                           </Link>
                         ) : (
                           <button
@@ -193,7 +195,7 @@ export default function MbaDetailPage() {
                             onClick={() => alert("Este módulo complementar será disponibilizado nas próximas aulas da grade do MBA.")}
                             className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 py-1.5 px-3 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors cursor-pointer"
                           >
-                            Acessar
+                            <T>Acessar</T>
                           </button>
                         )}
 
@@ -204,7 +206,7 @@ export default function MbaDetailPage() {
                             onClick={() => toggleDropdown(item.id)}
                             className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 py-1.5 px-3 rounded-lg transition-colors cursor-pointer"
                           >
-                            <span>Conteúdo</span>
+                            <span><T>Conteúdo</T></span>
                             <ChevronDown
                               className={`w-3.5 h-3.5 transition-transform duration-200 ${
                                 isDropdownOpen ? "rotate-180" : ""
@@ -216,7 +218,7 @@ export default function MbaDetailPage() {
                           {isDropdownOpen && (
                             <div className="absolute right-0 bottom-full mb-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-3 z-30 animate-in fade-in zoom-in-95 duration-150">
                               <p className="text-xs font-bold text-slate-900 dark:text-white mb-1.5">
-                                Ementa & Estrutura:
+                                <T>Ementa & Estrutura:</T>
                               </p>
                               <p className="text-[11px] text-slate-600 dark:text-slate-300 mb-2 leading-relaxed">
                                 {item.description?.[locale] || "Conteúdo formatado conforme diretrizes industriais."}
@@ -243,7 +245,7 @@ export default function MbaDetailPage() {
                           disabled
                           className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 text-xs font-bold text-center cursor-not-allowed border border-slate-200 dark:border-slate-700/60"
                         >
-                          Conteúdo não liberado
+                          <T>Conteúdo não liberado</T>
                         </button>
                         {item.unlockedReason && (
                           <p className="text-[10px] text-center text-slate-400 mt-1 line-clamp-1">

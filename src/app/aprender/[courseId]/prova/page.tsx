@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
@@ -103,7 +105,7 @@ export default function CourseExamPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Voltar para Detalhes do Curso</span>
+            <span><T>Voltar para Detalhes do Curso</T></span>
           </Link>
 
           <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300">
@@ -117,7 +119,7 @@ export default function CourseExamPage() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1.5">
                 <FileCheck2 className="w-4 h-4" />
-                <span>Exame Oficial de Conclusão Teórica</span>
+                <span><T>Exame Oficial de Conclusão Teórica</T></span>
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                 {exam.title[locale]}
@@ -129,17 +131,17 @@ export default function CourseExamPage() {
 
             <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shrink-0">
               <div className="text-center">
-                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Questões</p>
+                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400"><T>Questões</T></p>
                 <p className="text-lg font-black text-slate-900 dark:text-white">{totalQuestions}</p>
               </div>
               <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
               <div className="text-center">
-                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Nota de Corte</p>
+                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400"><T>Nota de Corte</T></p>
                 <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">{passingScore}%</p>
               </div>
               <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
               <div className="text-center">
-                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Tempo Restante</p>
+                <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400"><T>Tempo Restante</T></p>
                 <p className={`text-lg font-black font-mono ${secondsLeft < 300 ? "text-red-600 animate-pulse" : "text-blue-600 dark:text-blue-400"}`}>
                   {formatTimer(secondsLeft)}
                 </p>
@@ -182,10 +184,10 @@ export default function CourseExamPage() {
                       <div className="mt-3 p-3 rounded-xl bg-white/70 dark:bg-slate-900/60 border border-red-200 dark:border-red-900/40 text-xs text-red-950 dark:text-red-200 space-y-1">
                         <div className="font-bold flex items-center gap-1.5">
                           <BookOpen className="w-3.5 h-3.5 text-red-600" />
-                          <span>Direcionamento Pedagógico para Revisão:</span>
+                          <span><T>Direcionamento Pedagógico para Revisão:</T></span>
                         </div>
                         <p className="text-2xs opacity-80 leading-relaxed">
-                          Recomendamos rever com especial atenção as aulas do curso que tratam dos procedimentos operacionais e critérios regulamentares destacados em vermelho abaixo.
+                          <T>Recomendamos rever com especial atenção as aulas do curso que tratam dos procedimentos operacionais e critérios regulamentares destacados em vermelho abaixo.</T>
                         </p>
                       </div>
                     )}
@@ -201,7 +203,7 @@ export default function CourseExamPage() {
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer"
                         >
                           <Award className="w-3.5 h-3.5" />
-                          <span>Ver Certificado Agora</span>
+                          <span><T>Ver Certificado Agora</T></span>
                         </button>
                       )}
                       <Link
@@ -209,7 +211,7 @@ export default function CourseExamPage() {
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs"
                       >
                         <Award className="w-3.5 h-3.5" />
-                        <span>Ir para o Dashboard</span>
+                        <span><T>Ir para o Dashboard</T></span>
                       </Link>
                     </>
                   )}
@@ -218,7 +220,7 @@ export default function CourseExamPage() {
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-current text-xs font-bold hover:bg-slate-50 transition-colors cursor-pointer shadow-xs"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Tentar Novamente</span>
+                    <span><T>Tentar Novamente</T></span>
                   </button>
                 </div>
               </div>
@@ -239,7 +241,7 @@ export default function CourseExamPage() {
               </strong>
             </span>
             <span className="text-[11px] text-slate-400">
-              Clique no número para ir direto até a questão
+              <T>Clique no número para ir direto até a questão</T>
             </span>
           </div>
 
@@ -365,7 +367,7 @@ export default function CourseExamPage() {
                 Progresso do Preenchimento: {Object.keys(userAnswers).length} de {totalQuestions} questões respondidas
               </p>
               <p className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Revise suas respostas com atenção antes de finalizar o exame.
+                <T>Revise suas respostas com atenção antes de finalizar o exame.</T>
               </p>
             </div>
 
@@ -397,7 +399,7 @@ export default function CourseExamPage() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Retornar ao Catálogo do Curso</span>
+              <span><T>Retornar ao Catálogo do Curso</T></span>
             </Link>
           </div>
         )}

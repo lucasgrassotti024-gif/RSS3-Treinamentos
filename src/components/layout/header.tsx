@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -54,11 +56,11 @@ export function Header() {
                 RSS3
               </span>
               <span className="font-medium text-lg tracking-tight text-orange-600 dark:text-orange-400">
-                Treinamentos
+                <T>Treinamentos</T>
               </span>
             </div>
             <span className="text-[10px] text-muted-foreground uppercase font-medium tracking-wider -mt-1">
-              Soluções Industriais
+              <T>Soluções Industriais</T>
             </span>
           </div>
         </Link>

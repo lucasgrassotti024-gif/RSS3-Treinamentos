@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -139,7 +141,7 @@ export default function DesafiosPage() {
               </button>
 
               <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span>Modo Prova & Desafio:</span>
+                <span><T>Modo Prova & Desafio:</T></span>
                 <span className="font-bold text-slate-900 dark:text-slate-100">{selectedTrack.title[locale]}</span>
               </div>
             </div>
@@ -176,7 +178,7 @@ export default function DesafiosPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-bold text-blue-950 dark:text-blue-200">
                   <PlayCircle className="w-5 h-5 text-red-600" />
-                  <span>Onde Estudar e Pesquisar para este Tema (Canais & Termos)</span>
+                  <span><T>Onde Estudar e Pesquisar para este Tema (Canais & Termos)</T></span>
                 </div>
                 <span className="text-xs text-blue-600 dark:text-blue-400 font-medium">
                   {selectedTrack.channels.length} canais indicados
@@ -210,7 +212,7 @@ export default function DesafiosPage() {
               <div className="pt-2 border-t border-blue-200/50 dark:border-blue-900/40 text-xs text-slate-700 dark:text-slate-300">
                 <p className="font-semibold flex items-center gap-1.5 mb-1 text-slate-800 dark:text-slate-200">
                   <Search className="w-3.5 h-3.5 text-blue-500" />
-                  <span>Termos exatos para pesquisar no Google / YouTube se tiver dúvidas:</span>
+                  <span><T>Termos exatos para pesquisar no Google / YouTube se tiver dúvidas:</T></span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {selectedTrack.searchTerms.map((term, tIdx) => (
@@ -238,7 +240,7 @@ export default function DesafiosPage() {
                   </strong>
                 </span>
                 <span className="text-[11px] text-slate-400">
-                  Clique no número para rolar direto até a questão
+                  <T>Clique no número para rolar direto até a questão</T>
                 </span>
               </div>
 
@@ -374,7 +376,7 @@ export default function DesafiosPage() {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
-                      <span>Voltar para os Cards</span>
+                      <span><T>Voltar para os Cards</T></span>
                     </button>
                     <div className="text-sm text-slate-600 dark:text-slate-400">
                       Respondidas:{" "}
@@ -388,7 +390,7 @@ export default function DesafiosPage() {
                     onClick={() => setSubmitted(true)}
                     className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-sm transition-all cursor-pointer"
                   >
-                    Ver Resultado & Análise Técnica
+                    <T>Ver Resultado & Análise Técnica</T>
                   </button>
                 </>
               ) : (
@@ -422,14 +424,14 @@ export default function DesafiosPage() {
                       className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Refazer Prova</span>
+                      <span><T>Refazer Prova</T></span>
                     </button>
                     <Link
                       href={`/catalogo/${selectedTrack.courseId}`}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition-all cursor-pointer"
                     >
                       <GraduationCap className="w-3.5 h-3.5" />
-                      <span>Ir ao Curso</span>
+                      <span><T>Ir ao Curso</T></span>
                     </Link>
                     <button
                       onClick={() => {
@@ -438,7 +440,7 @@ export default function DesafiosPage() {
                       }}
                       className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
                     >
-                      Ver Todos os Cursos
+                      <T>Ver Todos os Cursos</T>
                     </button>
                   </div>
                 </>

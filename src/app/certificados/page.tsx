@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/app-context";
@@ -21,7 +23,7 @@ import {
 import CertificateModal from "@/components/certificate-modal";
 
 export default function CertificadosPage() {
-  const { currentUser, t } = useApp();
+  const { currentUser, t, locale } = useApp();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCert, setSelectedCert] = useState<CertificateDemonstration | null>(null);
 
@@ -52,11 +54,11 @@ export default function CertificadosPage() {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-800/60 border border-blue-700/60 text-blue-200 text-xs font-semibold backdrop-blur-xs">
               <Award className="w-4 h-4 text-orange-400" />
-              <span>Conquistas e Habilitações Teóricas</span>
+              <span><T>Conquistas e Habilitações Teóricas</T></span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-              Galeria de Certificados
+              <T>Galeria de Certificados</T>
             </h1>
 
             <p className="text-sm sm:text-base text-blue-200/90 leading-relaxed">
@@ -70,7 +72,7 @@ export default function CertificadosPage() {
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors backdrop-blur shrink-0 self-start md:self-auto"
           >
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Validador Público de Certificados</span>
+            <span><T>Validador Público de Certificados</T></span>
             <ArrowRight className="w-4 h-4 text-white/70" />
           </Link>
         </div>
@@ -82,7 +84,7 @@ export default function CertificadosPage() {
         <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
-            <strong>Aviso de Conformidade Regulatória:</strong> Os certificados emitidos no portal atestam a conclusão e aproveitamento na ementa teórica EAD. Habilitações operacionais formais para frentes regulamentadas (ex: NR-35, NR-33, NR-10) demandam homologação prática presencial em campo com instrutor credenciado e ASO vigente.
+            <strong><T>Aviso de Conformidade Regulatória:</T></strong> <T>Os certificados emitidos no portal atestam a conclusão e aproveitamento na ementa teórica EAD. Habilitações operacionais formais para frentes regulamentadas (ex: NR-35, NR-33, NR-10) demandam homologação prática presencial em campo com instrutor credenciado e ASO vigente.</T>
           </div>
         </div>
 
@@ -94,13 +96,13 @@ export default function CertificadosPage() {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Buscar por curso, código ou nome..."
+              placeholder={translateUi("Buscar por curso, código ou nome...", locale)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 transition-shadow"
             />
           </div>
 
           <div className="text-xs text-slate-500 self-end sm:self-auto font-medium">
-            Total emitido: <strong className="text-slate-900 dark:text-white font-bold">{filteredCerts.length}</strong> certificado(s)
+            <T>Total emitido:</T> <strong className="text-slate-900 dark:text-white font-bold">{filteredCerts.length}</strong> <T>certificado(s)</T>
           </div>
         </div>
 
@@ -160,13 +162,13 @@ export default function CertificadosPage() {
                       className="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <Award className="w-3.5 h-3.5" />
-                      <span>Visualizar / PDF</span>
+                      <span><T>Visualizar / PDF</T></span>
                     </button>
 
                     <Link
                       href={`/validar?codigo=${encodeURIComponent(cert.validationCode)}`}
                       className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                      title="Validar Código Publicamente"
+                      title={translateUi("Validar Código Publicamente", locale)}
                     >
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     </Link>
@@ -198,7 +200,7 @@ export default function CertificadosPage() {
                 href="/catalogo"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
               >
-                <span>Ver Cursos Disponíveis</span>
+                <span><T>Ver Cursos Disponíveis</T></span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

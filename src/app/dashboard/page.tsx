@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T, translateUi } from "@/components/tr";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/app-context";
@@ -144,7 +146,7 @@ export default function DashboardPage() {
             className="px-4 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm"
           >
             <BookOpen className="w-4 h-4" />
-            <span>Explorar Mais Cursos</span>
+            <span><T>Explorar Mais Cursos</T></span>
           </Link>
         </div>
       </div>
@@ -157,7 +159,7 @@ export default function DashboardPage() {
             <Flame className="w-4 h-4 text-orange-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{dynamicXP}</div>
-          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Pontuação acumulada</p>
+          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium"><T>Pontuação acumulada</T></p>
         </div>
 
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
@@ -166,7 +168,7 @@ export default function DashboardPage() {
             <PlayCircle className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{inProgressCount}</div>
-          <p className="text-[11px] text-muted-foreground">Treinamentos ativos</p>
+          <p className="text-[11px] text-muted-foreground"><T>Treinamentos ativos</T></p>
         </div>
 
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
@@ -175,7 +177,7 @@ export default function DashboardPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{completedCount}</div>
-          <p className="text-[11px] text-muted-foreground">Cursos finalizados</p>
+          <p className="text-[11px] text-muted-foreground"><T>Cursos finalizados</T></p>
         </div>
 
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
@@ -184,7 +186,7 @@ export default function DashboardPage() {
             <Award className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{certificates.length}</div>
-          <p className="text-[11px] text-muted-foreground">Emitidos e auditáveis</p>
+          <p className="text-[11px] text-muted-foreground"><T>Emitidos e auditáveis</T></p>
         </div>
       </div>
 
@@ -233,7 +235,7 @@ export default function DashboardPage() {
                 href={`/catalogo/${featuredCourse.id}`}
                 className="px-5 py-2.5 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-semibold text-xs transition-colors flex items-center gap-2 shadow-xs"
               >
-                <span>Ver Detalhes</span>
+                <span><T>Ver Detalhes</T></span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
@@ -259,7 +261,7 @@ export default function DashboardPage() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-400">
-                      NR Obrigatória
+                      <T>NR Obrigatória</T>
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {course.workloadHours}h • {course.badgeCode || "RSS3"}
@@ -273,7 +275,7 @@ export default function DashboardPage() {
                   href={`/catalogo/${course.id}`}
                   className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
                 >
-                  Acessar
+                  <T>Acessar</T>
                 </Link>
               </div>
             ))}
@@ -284,12 +286,12 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <h2 className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
             <FileCheck className="w-5 h-5 text-emerald-600" />
-            <span>Certificados Oficiais Emitidos</span>
+            <span><T>Certificados Oficiais Emitidos</T></span>
           </h2>
 
           <div className="p-5 rounded-xl border border-border bg-card space-y-4 shadow-xs">
             <div className="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-              <strong>Aviso de Conformidade Regulatória:</strong> Os certificados teóricos atestam a conclusão da ementa EAD. Habilitações operacionais de alto risco (ex: NR-35/NR-33) exigem a homologação prática em campo com instrutor credenciado e ASO vigente.
+              <strong><T>Aviso de Conformidade Regulatória:</T></strong> <T>Os certificados teóricos atestam a conclusão da ementa EAD. Habilitações operacionais de alto risco (ex: NR-35/NR-33) exigem a homologação prática em campo com instrutor credenciado e ASO vigente.</T>
             </div>
 
             <div className="space-y-2.5">
@@ -327,7 +329,7 @@ export default function DashboardPage() {
                             type="button"
                             onClick={() => handleCopyCode(cert.validationCode)}
                             className="inline-flex items-center gap-1 text-[10px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                            title="Copiar código para validação"
+                            title={translateUi("Copiar código para validação", locale)}
                           >
                             {isCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                             <span>{isCopied ? "Copiado!" : "Copiar"}</span>
@@ -341,7 +343,7 @@ export default function DashboardPage() {
                           className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                         >
                           <Award className="w-3.5 h-3.5" />
-                          <span>Abrir Certificado</span>
+                          <span><T>Abrir Certificado</T></span>
                         </button>
                       </div>
                     </div>
@@ -350,7 +352,7 @@ export default function DashboardPage() {
               ) : metrics.isFullyCompleted ? (
                 <div className="p-5 text-center space-y-3 border border-emerald-500/30 rounded-xl bg-emerald-50/20 dark:bg-emerald-950/20">
                   <p className="text-xs font-bold text-foreground">
-                    Você concluiu 100% das aulas deste treinamento!
+                    <T>Você concluiu 100% das aulas deste treinamento!</T>
                   </p>
                   <button
                     onClick={() => {
@@ -360,12 +362,12 @@ export default function DashboardPage() {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                   >
                     <Award className="w-4 h-4" />
-                    <span>Emitir Certificado com meu Nome (+250 XP)</span>
+                    <span><T>Emitir Certificado com meu Nome (+250 XP)</T></span>
                   </button>
                 </div>
               ) : (
                 <div className="p-6 text-center text-xs text-muted-foreground border border-dashed rounded-lg">
-                  Nenhum certificado emitido até o momento. Conclua todas as aulas ou passe no exame técnico do curso para emitir seu certificado com seu nome.
+                  <T>Nenhum certificado emitido até o momento. Conclua todas as aulas ou passe no exame técnico do curso para emitir seu certificado com seu nome.</T>
                 </div>
               )}
             </div>

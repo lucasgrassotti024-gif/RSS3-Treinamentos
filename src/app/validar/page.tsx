@@ -1,5 +1,7 @@
 "use client";
 
+
+import { T } from "@/components/tr";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -63,11 +65,11 @@ export default function ValidarCertificadoPage() {
         <div className="max-w-4xl mx-auto text-center relative z-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-800/60 border border-blue-700/60 text-blue-200 text-xs font-semibold backdrop-blur-xs">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Portal de Autenticidade e Conformidade Operacional</span>
+            <span><T>Portal de Autenticidade e Conformidade Operacional</T></span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Validação Pública de Certificados
+            <T>Validação Pública de Certificados</T>
           </h1>
 
           <p className="text-sm sm:text-base text-blue-200/90 max-w-2xl mx-auto leading-relaxed">
@@ -94,7 +96,7 @@ export default function ValidarCertificadoPage() {
               className="px-6 py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm sm:text-base transition-colors shadow-lg shadow-orange-600/30 flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <ShieldCheck className="w-5 h-5" />
-              <span>Verificar Código</span>
+              <span><T>Verificar Código</T></span>
             </button>
           </form>
         </div>
@@ -115,16 +117,16 @@ export default function ValidarCertificadoPage() {
                     </div>
                     <div>
                       <span className="text-2xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md">
-                        Documento Oficial Válido
+                        <T>Documento Oficial Válido</T>
                       </span>
                       <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-                        Certificado Registrado e Autêntico
+                        <T>Certificado Registrado e Autêntico</T>
                       </h2>
                     </div>
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-xs text-slate-400 block font-medium">Código Canônico</span>
+                    <span className="text-xs text-slate-400 block font-medium"><T>Código Canônico</T></span>
                     <span className="text-sm font-mono font-bold text-blue-600 dark:text-blue-400">
                       {result.validationCode}
                     </span>
@@ -135,7 +137,7 @@ export default function ValidarCertificadoPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
                     <span className="text-2xs font-bold uppercase tracking-wider text-slate-400">
-                      Colaborador Certificado
+                      <T>Colaborador Certificado</T>
                     </span>
                     <p className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">
                       {result.userName}
@@ -147,7 +149,7 @@ export default function ValidarCertificadoPage() {
 
                   <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
                     <span className="text-2xs font-bold uppercase tracking-wider text-slate-400">
-                      Treinamento Concluído
+                      <T>Treinamento Concluído</T>
                     </span>
                     <p className="text-base sm:text-lg font-extrabold text-blue-600 dark:text-blue-400 mt-0.5">
                       {result.courseTitle["pt-BR"]}
@@ -159,7 +161,7 @@ export default function ValidarCertificadoPage() {
 
                   <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
                     <span className="text-2xs font-bold uppercase tracking-wider text-slate-400">
-                      Carga Horária & Aproveitamento
+                      <T>Carga Horária & Aproveitamento</T>
                     </span>
                     <div className="flex items-center gap-3 text-sm font-semibold text-slate-800 dark:text-slate-200 mt-1">
                       <span className="flex items-center gap-1.5">
@@ -175,7 +177,7 @@ export default function ValidarCertificadoPage() {
 
                   <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
                     <span className="text-2xs font-bold uppercase tracking-wider text-slate-400">
-                      Emissão & Base Operacional
+                      <T>Emissão & Base Operacional</T>
                     </span>
                     <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1 space-y-0.5">
                       <p>
@@ -195,7 +197,7 @@ export default function ValidarCertificadoPage() {
 
                 {/* Conformidade Regulatória (AGENTS.md) */}
                 <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
-                  <strong>Aviso de Conformidade Regulatória (NRs):</strong> Este registro certifica formalmente a conclusão da grade teórica na plataforma RSS3 Treinamentos. Para atividades operacionais de alto risco (ex: NR-35, NR-33, NR-10), a liberação para campo requer a respectiva validação prática presencial e ASO vigente.
+                  <strong><T>Aviso de Conformidade Regulatória (NRs):</T></strong> <T>Este registro certifica formalmente a conclusão da grade teórica na plataforma RSS3 Treinamentos. Para atividades operacionais de alto risco (ex: NR-35, NR-33, NR-10), a liberação para campo requer a respectiva validação prática presencial e ASO vigente.</T>
                 </div>
 
                 {/* Botões de Ação */}
@@ -206,14 +208,14 @@ export default function ValidarCertificadoPage() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md cursor-pointer"
                   >
                     <Award className="w-4 h-4" />
-                    <span>Visualizar Certificado Completo</span>
+                    <span><T>Visualizar Certificado Completo</T></span>
                   </button>
 
                   <Link
                     href={`/catalogo/${result.courseId}`}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition-colors"
                   >
-                    <span>Ver Detalhes do Curso</span>
+                    <span><T>Ver Detalhes do Curso</T></span>
                     <ExternalLink className="w-4 h-4" />
                   </Link>
                 </div>
@@ -226,7 +228,7 @@ export default function ValidarCertificadoPage() {
                 <AlertTriangle className="w-8 h-8" />
               </div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                Certificado Não Localizado
+                <T>Certificado Não Localizado</T>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                 Nenhum certificado ativo foi encontrado com o código{" "}
@@ -242,7 +244,7 @@ export default function ValidarCertificadoPage() {
                   }}
                   className="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 transition-colors cursor-pointer"
                 >
-                  Tentar Outro Código
+                  <T>Tentar Outro Código</T>
                 </button>
               </div>
             </div>
@@ -255,7 +257,7 @@ export default function ValidarCertificadoPage() {
                 1
               </div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Localize o Código
+                <T>Localize o Código</T>
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 O código de autenticação está impresso no rodapé do certificado no padrão <code className="text-blue-600 font-mono">RSS3-XXXX-XXXX-XXXX</code>.
@@ -267,10 +269,10 @@ export default function ValidarCertificadoPage() {
                 2
               </div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Validação Criptográfica
+                <T>Validação Criptográfica</T>
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Nossos registros são validados contra os dados do colaborador no ato da conclusão com integridade e prevenção contra adulterações.
+                <T>Nossos registros são validados contra os dados do colaborador no ato da conclusão com integridade e prevenção contra adulterações.</T>
               </p>
             </div>
 
@@ -279,10 +281,10 @@ export default function ValidarCertificadoPage() {
                 3
               </div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Auditoria de Clientes (CMPC)
+                <T>Auditoria de Clientes (CMPC)</T>
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Fiscais, técnicos de SST e líderes de contrato podem verificar a qualificação teórica em segundos de qualquer smartphone.
+                <T>Fiscais, técnicos de SST e líderes de contrato podem verificar a qualificação teórica em segundos de qualquer smartphone.</T>
               </p>
             </div>
           </div>
