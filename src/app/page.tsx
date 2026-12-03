@@ -2,7 +2,7 @@
 
 
 import { T } from "@/components/tr";
-import React, { useMemo, useState, useSyncExternalStore } from "react";
+import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useApp } from "@/context/app-context";
@@ -34,6 +34,7 @@ import {
   Flame,
   LayoutGrid,
   ChevronRight,
+  ChevronLeft,
   Bookmark,
 } from "lucide-react";
 import { FM2SCourseCard } from "@/components/fm2s-course-card";
@@ -41,6 +42,14 @@ import { FM2SCourseCard } from "@/components/fm2s-course-card";
 export default function HomePage() {
   const { locale, currentUser, t } = useApp();
   const [selectedHomeTab, setSelectedHomeTab] = useState<CourseTaxonomyType>("all");
+  const favoritesScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollFavorites = (direction: "left" | "right") => {
+    const container = favoritesScrollRef.current;
+    if (!container) return;
+    const amount = container.clientWidth * 0.75;
+    container.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
+  };
 
   // Progresso em tempo real sincronizado de forma segura com SSR
   const progressStore = useSyncExternalStore(
@@ -210,28 +219,57 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold text-muted-foreground">
-            {userCoursesState.favorited.length} salvo(s)
-          </span>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="text-xs font-semibold text-muted-foreground">
+              {userCoursesState.favorited.length} salvo(s)
+            </span>
+            {userCoursesState.favorited.length > 0 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollFavorites("left")}
+                  aria-label="Rolar para esquerda"
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shadow-xs"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollFavorites("right")}
+                  aria-label="Rolar para direita"
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shadow-xs"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {userCoursesState.favorited.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div
+            ref={favoritesScrollRef}
+            className="flex gap-4 overflow-x-auto scroll-smooth scrollbar-none pb-2 pt-1 -mx-1 px-1 snap-x snap-mandatory"
+          >
             {userCoursesState.favorited.map((course) => {
               const pRecord = progressStore[course.id];
               const metrics = calculateCourseProgressMetrics(course, pRecord);
               const targetLesson = metrics.resumeLessonId || course.modules?.[0]?.lessons?.[0]?.id || "";
 
               return (
-                <FM2SCourseCard
+                <div
                   key={course.id}
-                  course={course}
-                  locale={locale}
-                  isFav={true}
-                  actionUrl={targetLesson ? `/aprender/${course.id}/${targetLesson}` : `/catalogo/${course.id}`}
-                  actionLabel={metrics.completedCount > 0 ? "Continuar" : "Acessar"}
-                  showFavoriteButton={true}
-                />
+                  className="w-[85vw] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] shrink-0 snap-start"
+                >
+                  <FM2SCourseCard
+                    course={course}
+                    locale={locale}
+                    isFav={true}
+                    actionUrl={targetLesson ? `/aprender/${course.id}/${targetLesson}` : `/catalogo/${course.id}`}
+                    actionLabel={metrics.completedCount > 0 ? "Continuar" : "Acessar"}
+                    showFavoriteButton={true}
+                  />
+                </div>
               );
             })}
           </div>
