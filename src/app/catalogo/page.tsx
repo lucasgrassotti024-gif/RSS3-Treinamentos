@@ -72,8 +72,8 @@ function CourseRow({ categoryDef, courses, favorites, locale }: CourseRowProps) 
                 : categoryDef.id === "conhecimento-operacional"
                 ? "bg-orange-500"
                 : categoryDef.id === "gestao-produtividade"
-                ? "bg-emerald-500"
-                : "bg-amber-500"
+                ? "bg-blue-500"
+                : "bg-orange-500"
             }`}
           />
           <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">

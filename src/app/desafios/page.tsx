@@ -259,7 +259,7 @@ export default function DesafiosPage() {
                       }}
                       className={`w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center transition-all cursor-pointer ${
                         isAnswered
-                          ? "bg-emerald-600 text-white shadow-xs scale-105"
+                          ? "bg-blue-600 text-white shadow-xs scale-105"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80"
                       }`}
                     >
@@ -308,7 +308,7 @@ export default function DesafiosPage() {
 
                         if (submitted) {
                           if (opt.isCorrect) {
-                            optionStyle = "border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20";
+                            optionStyle = "border-blue-500 bg-blue-50/40 dark:bg-blue-950/20";
                           } else if (isSelected && !opt.isCorrect) {
                             optionStyle = "border-red-500 bg-red-50/40 dark:bg-red-950/20";
                           } else {
@@ -344,7 +344,7 @@ export default function DesafiosPage() {
                               <div
                                 className={`mt-3 pt-3 border-t text-xs leading-relaxed ${
                                   opt.isCorrect
-                                    ? "text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                                    ? "text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800"
                                     : "text-red-800 dark:text-red-300 border-red-200 dark:border-red-800"
                                 }`}
                               >
@@ -403,7 +403,7 @@ export default function DesafiosPage() {
                         <div className="flex items-center gap-2">
                           <CheckCircle2
                             className={`w-5 h-5 ${
-                              passed ? "text-emerald-500" : "text-amber-500"
+                              passed ? "text-blue-500" : "text-orange-500"
                             }`}
                           />
                           <span className="text-base font-bold text-slate-900 dark:text-slate-100">

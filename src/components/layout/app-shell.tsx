@@ -116,7 +116,7 @@ export function AppShell({ children }: AppShellProps) {
     },
     {
       href: "/ia",
-      label: (t.nav as Record<string, string>).aiAssistant || "Copiloto IA",
+      label: (t.nav as Record<string, string>).aiAssistant || "Copiloto RSS3",
       icon: Bot,
     },
   ];
@@ -322,7 +322,7 @@ export function AppShell({ children }: AppShellProps) {
                 <T>RSS3 Soluções Industriais</T>
               </span>
               <span>•</span>
-              <span><T>Plataforma Corporativa de Capacitação</T></span>
+              <span><T>RSS3 Corporativa de Capacitação</T></span>
             </div>
           </div>
 
@@ -331,8 +331,8 @@ export function AppShell({ children }: AppShellProps) {
             {/* Indicador de Status Online / Modo Offline */}
             <div
               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-2xs font-bold border transition-colors ${isOnline
-                  ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800"
-                  : "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 animate-pulse"
+                  ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800"
+                  : "bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-700 animate-pulse"
                 }`}
               title={
                 isOnline
@@ -342,12 +342,12 @@ export function AppShell({ children }: AppShellProps) {
             >
               {isOnline ? (
                 <>
-                  <Wifi className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                  <Wifi className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                   <span className="hidden sm:inline">Online</span>
                 </>
               ) : (
                 <>
-                  <WifiOff className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+                  <WifiOff className="w-3 h-3 text-orange-600 dark:text-orange-400" />
                   <span><T>Modo Offline</T></span>
                 </>
               )}
@@ -380,7 +380,7 @@ export function AppShell({ children }: AppShellProps) {
             >
               {/* No tema claro (sem .dark no html), o Moon fica visível e o Sun escondido. No tema escuro (.dark), o Sun fica visível */}
               <Moon className="w-4 h-4 text-slate-700 block dark:hidden" />
-              <Sun className="w-4 h-4 text-amber-400 hidden dark:block" />
+              <Sun className="w-4 h-4 text-orange-400 hidden dark:block" />
             </button>
 
             {/* Perfil do Usuário / Acesso ao Login */}

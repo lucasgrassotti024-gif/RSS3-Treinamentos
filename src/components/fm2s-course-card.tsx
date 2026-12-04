@@ -68,7 +68,7 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("nr20") || id.includes("inflamaveis")) {
     return {
       color: "#ea580c", // Laranja Fogo
-      gradient: "from-orange-600 to-amber-700",
+      gradient: "from-orange-600 to-orange-700",
       tagBg: "bg-orange-950/80 text-orange-200 border-orange-500/40",
       tagText: "text-orange-400",
       themeLabel: "Inflamáveis & Fogo",
@@ -80,9 +80,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("nr10") || id.includes("eletric")) {
     return {
       color: "#eab308", // Amarelo Elétrico
-      gradient: "from-amber-500 to-yellow-600",
-      tagBg: "bg-amber-950/80 text-amber-200 border-amber-500/40",
-      tagText: "text-amber-400",
+      gradient: "from-orange-500 to-yellow-600",
+      tagBg: "bg-orange-950/80 text-orange-200 border-orange-500/40",
+      tagText: "text-orange-400",
       themeLabel: "Risco Elétrico",
       icon: <Zap className="w-8 h-8 text-white fill-white" />,
     };
@@ -152,9 +152,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("nr11") || id.includes("movimentacao") || id.includes("materiais")) {
     return {
       color: "#d97706", // Âmbar Guindaste
-      gradient: "from-amber-600 to-orange-700",
-      tagBg: "bg-amber-950/80 text-amber-200 border-amber-500/40",
-      tagText: "text-amber-400",
+      gradient: "from-orange-600 to-orange-700",
+      tagBg: "bg-orange-950/80 text-orange-200 border-orange-500/40",
+      tagText: "text-orange-400",
       themeLabel: "Içamento & Cargas",
       icon: <Truck className="w-8 h-8 text-white" />,
     };
@@ -176,9 +176,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("nr-09") || id.includes("nr9") || id.includes("exposicoes")) {
     return {
       color: "#059669", // Verde Ambiental
-      gradient: "from-emerald-600 to-green-800",
-      tagBg: "bg-emerald-950/80 text-emerald-200 border-emerald-500/40",
-      tagText: "text-emerald-400",
+      gradient: "from-blue-600 to-green-800",
+      tagBg: "bg-blue-950/80 text-blue-200 border-blue-500/40",
+      tagText: "text-blue-400",
       themeLabel: "Riscos Ambientais",
       icon: <Shield className="w-8 h-8 text-white" />,
     };
@@ -200,9 +200,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("power-bi") || id.includes("powerbi")) {
     return {
       color: "#f59e0b", // Amarelo Power BI
-      gradient: "from-amber-500 to-amber-700",
-      tagBg: "bg-amber-950/80 text-amber-200 border-amber-500/40",
-      tagText: "text-amber-400",
+      gradient: "from-orange-500 to-orange-700",
+      tagBg: "bg-orange-950/80 text-orange-200 border-orange-500/40",
+      tagText: "text-orange-400",
       themeLabel: "Power BI & DAX",
       icon: <BarChart3 className="w-8 h-8 text-white" />,
     };
@@ -212,9 +212,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("excel")) {
     return {
       color: "#10b981", // Verde Excel
-      gradient: "from-emerald-600 to-teal-800",
-      tagBg: "bg-emerald-950/80 text-emerald-200 border-emerald-500/40",
-      tagText: "text-emerald-400",
+      gradient: "from-blue-600 to-teal-800",
+      tagBg: "bg-blue-950/80 text-blue-200 border-blue-500/40",
+      tagText: "text-blue-400",
       themeLabel: "Excel Operacional",
       icon: <FileSpreadsheet className="w-8 h-8 text-white" />,
     };
@@ -296,9 +296,9 @@ export function getCourseVisualTheme(courseId: string): CourseVisualTheme {
   if (id.includes("qualidade")) {
     return {
       color: "#10b981", // Verde Qualidade
-      gradient: "from-emerald-600 to-teal-800",
-      tagBg: "bg-emerald-950/80 text-emerald-200 border-emerald-500/40",
-      tagText: "text-emerald-400",
+      gradient: "from-blue-600 to-teal-800",
+      tagBg: "bg-blue-950/80 text-blue-200 border-blue-500/40",
+      tagText: "text-blue-400",
       themeLabel: "Qualidade & SGQ",
       icon: <CheckSquare className="w-8 h-8 text-white" />,
     };
@@ -405,7 +405,7 @@ export function FM2SCourseCard({
               <div className="flex items-center gap-1">
                 {isSavedOffline && (
                   <span
-                    className="p-1 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold flex items-center gap-0.5 border border-emerald-500/30"
+                    className="p-1 rounded bg-blue-500/20 text-blue-600 dark:text-blue-400 text-[9px] font-bold flex items-center gap-0.5 border border-blue-500/30"
                     title="Disponível para estudo offline"
                   >
                     <Check className="w-2.5 h-2.5" />
@@ -422,9 +422,9 @@ export function FM2SCourseCard({
                       toggleFavoriteCourse(course.id);
                     }}
                     title={isFav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-                    className="p-1 rounded text-slate-400 hover:text-amber-500 transition-colors shrink-0"
+                    className="p-1 rounded text-slate-400 hover:text-orange-500 transition-colors shrink-0"
                   >
-                    <Star className={`w-3.5 h-3.5 ${isFav ? "fill-amber-500 text-amber-500" : ""}`} />
+                    <Star className={`w-3.5 h-3.5 ${isFav ? "fill-orange-500 text-orange-500" : ""}`} />
                   </button>
                 )}
               </div>
@@ -525,11 +525,11 @@ export function FM2SCourseCard({
                     <span>{course.modulesCount || 2} Módulos Técnicos</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-emerald-500" />
+                    <Clock className="w-3 h-3 text-blue-500" />
                     <span>{course.lessonsCount || 4} Aulas Estruturadas</span>
                   </div>
                   {progressPercent === 100 && (
-                    <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+                    <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-bold">
                       <CheckCircle2 className="w-3 h-3" />
                       <span><T>Curso Concluído</T></span>
                     </div>

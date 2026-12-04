@@ -69,7 +69,7 @@ export const excelCourseData: CourseDemonstration = {
   },
   modulesCount: 2,
   lessonsCount: 8,
-  thumbnailGradient: "from-emerald-700 via-teal-800 to-slate-950",
+  thumbnailGradient: "from-blue-700 via-teal-800 to-slate-950",
   coverImage: "/images/courses/excel.jpg",
   categories: ["gestao-produtividade"],
   badgeCode: "EXCEL-365",

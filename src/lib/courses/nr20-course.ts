@@ -49,7 +49,7 @@ export const nr20CourseData: CourseDemonstration = {
   },
   modulesCount: 4,
   lessonsCount: 15,
-  thumbnailGradient: "from-amber-700 via-orange-800 to-stone-950",
+  thumbnailGradient: "from-orange-700 via-orange-800 to-stone-950",
   coverImage: "/images/courses/nr20.jpg",
   categories: ["nr-regulamentar", "conhecimento-operacional"],
   badgeCode: "NR-20",

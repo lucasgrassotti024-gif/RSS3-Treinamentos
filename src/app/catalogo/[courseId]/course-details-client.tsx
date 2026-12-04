@@ -139,8 +139,8 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       </div>
 
       {/* Banner de Diferenciação Regulatória Obrigatória */}
-      <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs leading-relaxed flex items-start gap-3">
-        <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-900 dark:text-orange-200 text-xs leading-relaxed flex items-start gap-3">
+        <ShieldAlert className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
         <div>
           <h4 className="font-bold text-xs uppercase tracking-wide">
             {t.courseDetails.regulatoryNoticeTitle}
@@ -225,7 +225,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           <div className="space-y-1">
             <span className="text-muted-foreground font-medium block">{t.courseDetails.modality}</span>
             <div className="flex items-center gap-1.5 font-bold text-foreground text-sm">
-              <BookOpen className="w-4 h-4 text-emerald-500" />
+              <BookOpen className="w-4 h-4 text-blue-500" />
               <span>{t.common.modalities[course.modality as CourseModality]}</span>
             </div>
           </div>
@@ -233,7 +233,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           <div className="space-y-1">
             <span className="text-muted-foreground font-medium block"><T>Certificação</T></span>
             <div className="flex items-center gap-1.5 font-bold text-foreground text-sm">
-              <Award className="w-4 h-4 text-amber-500" />
+              <Award className="w-4 h-4 text-orange-500" />
               <span><T>Teórica c/ Hash</T></span>
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               disabled={savingOffline}
               className={`px-4 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border cursor-pointer ${
                 isSavedOffline
-                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300"
+                  ? "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-800 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600"
               }`}
               title={isSavedOffline ? "Clique para remover da memória offline" : "Salvar todo o conteúdo deste curso para leitura sem internet"}
@@ -279,7 +279,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {savingOffline ? (
                 <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
               ) : isSavedOffline ? (
-                <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Check className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               ) : (
                 <DownloadCloud className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               )}
@@ -319,7 +319,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               {course.learningObjectives[locale].map((obj, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{obj}</span>
                 </li>
               ))}
@@ -439,7 +439,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                             >
                               <div className="flex items-center gap-3">
                                 <div className="w-7 h-7 rounded-md bg-secondary flex items-center justify-center text-muted-foreground shrink-0">
-                                  <Lock className="w-3.5 h-3.5 text-amber-500" />
+                                  <Lock className="w-3.5 h-3.5 text-orange-500" />
                                 </div>
                                 <div>
                                   <span className="font-medium text-foreground block">
@@ -448,7 +448,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                   <span className="text-[10px] text-muted-foreground">
                                     {t.courseDetails.lessonContentLabel[lesson.contentType]}
                                     {lesson.lockReason && (
-                                      <span className="text-amber-600 dark:text-amber-400 ml-1.5 font-medium">
+                                      <span className="text-orange-600 dark:text-orange-400 ml-1.5 font-medium">
                                         • {lesson.lockReason[locale]}
                                       </span>
                                     )}
@@ -474,7 +474,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                             <div className="flex items-center gap-3">
                               <div className="w-7 h-7 rounded-md bg-secondary group-hover:bg-blue-100 dark:group-hover:bg-blue-950 flex items-center justify-center text-muted-foreground group-hover:text-blue-600 transition-colors shrink-0">
                                 {isDone ? (
-                                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                  <CheckCircle2 className="w-4 h-4 text-blue-600" />
                                 ) : (
                                   <Icon className="w-3.5 h-3.5 text-blue-900 dark:text-blue-400" />
                                 )}
@@ -486,7 +486,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                 <span className="text-[10px] text-muted-foreground flex items-center gap-1.5">
                                   <span>{t.courseDetails.lessonContentLabel[lesson.contentType]}</span>
                                   {isDone && (
-                                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                                    <span className="text-blue-600 dark:text-blue-400 font-semibold">
                                       • {t.learning.completedStatus}
                                     </span>
                                   )}

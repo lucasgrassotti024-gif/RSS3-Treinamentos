@@ -204,7 +204,7 @@ export default function CertificateModal({
                   Carga Horária: {certificate.workloadHours} Horas
                 </span>
                 <span>•</span>
-                <span className="flex items-center gap-1 text-emerald-700">
+                <span className="flex items-center gap-1 text-blue-700">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Aproveitamento: {certificate.scorePercent || 100}%
                 </span>
@@ -212,11 +212,11 @@ export default function CertificateModal({
             </div>
 
             {/* Aviso Obrigatório de Conformidade Regulatória e Validade de Reciclagem (AGENTS.md) */}
-            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-3xs sm:text-2xs text-left max-w-2xl mx-auto leading-relaxed space-y-1">
+            <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-900 text-3xs sm:text-2xs text-left max-w-2xl mx-auto leading-relaxed space-y-1">
               <div>
                 <strong><T>Aviso de Conformidade Regulatória (NRs):</T></strong> <T>Este certificado comprova a conclusão da etapa teórica e domínio dos procedimentos operacionais da disciplina. Habilitações operacionais formais para trabalho de alto risco (ex: NR-35, NR-33, NR-10) exigem complementação prática presencial validada por instrutor credenciado e ASO vigente.</T>
               </div>
-              <div className="text-[11px] font-semibold text-amber-800 pt-1 border-t border-amber-200/80 flex items-center justify-between">
+              <div className="text-[11px] font-semibold text-orange-800 pt-1 border-t border-orange-200/80 flex items-center justify-between">
                 <span><T>Prazo Recomendado de Reciclagem Periódica:</T> <strong><T>Bienal (24 Meses)</T></strong></span>
                 <span><T>Validade Teórica Sugerida:</T> <strong>{new Date(new Date(certificate.issuedAt).setFullYear(new Date(certificate.issuedAt).getFullYear() + 2)).toLocaleDateString("pt-BR")}</strong></span>
               </div>

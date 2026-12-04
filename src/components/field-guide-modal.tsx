@@ -98,7 +98,7 @@ export default function FieldGuideModal({
               <div>
                 Revisão: <strong>{course.updatedAtDate || "2026.1"}</strong>
               </div>
-              <div className="text-emerald-700 font-bold flex items-center sm:justify-end gap-1">
+              <div className="text-blue-700 font-bold flex items-center sm:justify-end gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span><T>Uso Autorizado em Campo</T></span>
               </div>
@@ -106,9 +106,9 @@ export default function FieldGuideModal({
           </div>
 
           {/* Aviso Importante de Segurança */}
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed space-y-1 print:border-slate-400">
-            <div className="font-bold flex items-center gap-1.5 text-amber-900">
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
+          <div className="p-4 rounded-xl bg-orange-50 border border-orange-300 text-orange-950 text-xs leading-relaxed space-y-1 print:border-slate-400">
+            <div className="font-bold flex items-center gap-1.5 text-orange-900">
+              <AlertTriangle className="w-4 h-4 text-orange-600" />
               <span><T>Diretrizes de Campo & Conformidade Operacional</T></span>
             </div>
             <p className="text-[11px] text-slate-700">

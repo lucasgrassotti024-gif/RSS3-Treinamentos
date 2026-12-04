@@ -119,7 +119,7 @@ export default function HomePage() {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {currentUser
                 ? `Bem-vindo de volta, ${currentUser.name.split(" ")[0]}!`
-                : "Plataforma de Treinamentos Técnicos RSS3"}
+                : "RSS3 Treinamentos Técnicos RSS3"}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               {currentUser
@@ -165,7 +165,7 @@ export default function HomePage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-400">
                 <Flame className="w-4 h-4" />
               </div>
               <div>
@@ -177,7 +177,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
               {userCoursesState.inProgress.length} em andamento
             </span>
           </div>
@@ -207,8 +207,8 @@ export default function HomePage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400">
-              <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+            <div className="w-7 h-7 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-600 dark:text-orange-400">
+              <Star className="w-4 h-4 fill-orange-500 text-orange-500" />
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">

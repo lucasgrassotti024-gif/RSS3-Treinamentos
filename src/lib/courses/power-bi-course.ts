@@ -68,7 +68,7 @@ export const powerBiCourseData: CourseDemonstration = {
   },
   modulesCount: 2,
   lessonsCount: 6,
-  thumbnailGradient: "from-amber-600 via-yellow-700 to-slate-950",
+  thumbnailGradient: "from-orange-600 via-yellow-700 to-slate-950",
   coverImage: "/images/courses/power-bi.jpg",
   categories: ["gestao-produtividade","qualidade-processos"],
   badgeCode: "PBI-RSS3",

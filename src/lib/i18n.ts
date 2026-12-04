@@ -42,15 +42,15 @@ export const translations = {
       myLearning: "Meu Painel",
       certificates: "Certificados",
       challenges: "Desafios & Provas",
-      aiAssistant: "Copiloto IA",
+      aiAssistant: "Copiloto RSS3",
       management: "Gestão Operacional",
-      login: "Entrar na Plataforma",
+      login: "Entrar na RSS3",
       logout: "Sair",
     },
     home: {
       heroTitle: "Capacitação Técnica e Gestão de Conformidade Industrial",
       heroSubtitle:
-        "Plataforma corporativa de treinamentos técnicos, gestão de riscos operacionais e matriz de competências da RSS3 Soluções Industriais LTDA.",
+        "RSS3 corporativa de treinamentos técnicos, gestão de riscos operacionais e matriz de competências da RSS3 Soluções Industriais LTDA.",
       ctaCatalog: "Explorar Catálogo",
       ctaLogin: "Acessar Portal",
       ctaDashboard: "Ir para Meu Painel",
@@ -66,7 +66,7 @@ export const translations = {
       featuresSectionSubtitle: "Desenvolvido para atender aos padrões das operações da RSS3 dentro e fora da CMPC.",
     },
     login: {
-      title: "Acesso à Plataforma",
+      title: "Acesso à RSS3",
       subtitle: "Insira suas credenciais corporativas da RSS3 Soluções Industriais",
       emailLabel: "E-mail Corporativo ou Matrícula",
       emailPlaceholder: "ex: seu.nome@rss3.com.br",
@@ -204,7 +204,7 @@ export const translations = {
       examMetaDuration: "{min} min",
     },
     aiChat: {
-      title: "Copiloto IA",
+      title: "Copiloto RSS3",
       newChat: "Nova Conversa",
       newShort: "Nova",
       history: "Histórico",
@@ -500,15 +500,15 @@ export const translations = {
       myLearning: "Mi Panel",
       certificates: "Certificados",
       challenges: "Desafíos y Pruebas",
-      aiAssistant: "Copiloto IA",
+      aiAssistant: "Copiloto RSS3",
       management: "Gestión Operacional",
-      login: "Ingresar a la Plataforma",
+      login: "Ingresar a la RSS3",
       logout: "Salir",
     },
     home: {
       heroTitle: "Capacitación Técnica y Gestión de Cumplimiento Industrial",
       heroSubtitle:
-        "Plataforma corporativa de capacitación técnica, gestión de riesgos operacionales y matriz de competencias de RSS3 Soluciones Industriales LTDA.",
+        "RSS3 corporativa de capacitación técnica, gestión de riesgos operacionales y matriz de competencias de RSS3 Soluciones Industriales LTDA.",
       ctaCatalog: "Explorar Catálogo",
       ctaLogin: "Acceder al Portal",
       ctaDashboard: "Ir a Mi Panel",
@@ -524,7 +524,7 @@ export const translations = {
       featuresSectionSubtitle: "Diseñado para cumplir con los estándares de las operaciones de RSS3 dentro y fuera de CMPC.",
     },
     login: {
-      title: "Acceso a la Plataforma",
+      title: "Acceso a la RSS3",
       subtitle: "Ingrese sus credenciales corporativas de RSS3 Soluciones Industriales",
       emailLabel: "Correo Corporativo o Matrícula",
       emailPlaceholder: "ej: su.nombre@rss3.com.br",
@@ -662,7 +662,7 @@ export const translations = {
       examMetaDuration: "{min} min",
     },
     aiChat: {
-      title: "Copiloto IA",
+      title: "Copiloto RSS3",
       newChat: "Nueva Conversación",
       newShort: "Nueva",
       history: "Historial",

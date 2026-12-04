@@ -159,7 +159,7 @@ export default function DashboardPage() {
             <Flame className="w-4 h-4 text-orange-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{dynamicXP}</div>
-          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium"><T>Pontuação acumulada</T></p>
+          <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium"><T>Pontuação acumulada</T></p>
         </div>
 
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
@@ -174,7 +174,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-xs font-semibold">{t.dashboard.statsCompleted}</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-blue-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{completedCount}</div>
           <p className="text-[11px] text-muted-foreground"><T>Cursos finalizados</T></p>
@@ -183,7 +183,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-xl border border-border bg-card shadow-xs space-y-1">
           <div className="flex items-center justify-between text-muted-foreground">
             <span className="text-xs font-semibold">{t.dashboard.statsCertificates}</span>
-            <Award className="w-4 h-4 text-amber-500" />
+            <Award className="w-4 h-4 text-orange-500" />
           </div>
           <div className="text-2xl font-black text-foreground">{certificates.length}</div>
           <p className="text-[11px] text-muted-foreground"><T>Emitidos e auditáveis</T></p>
@@ -285,12 +285,12 @@ export default function DashboardPage() {
         {/* Certificados Emitidos com Nome do Usuário e Visualizador Oficial */}
         <div className="space-y-4">
           <h2 className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
-            <FileCheck className="w-5 h-5 text-emerald-600" />
+            <FileCheck className="w-5 h-5 text-blue-600" />
             <span><T>Certificados Oficiais Emitidos</T></span>
           </h2>
 
           <div className="p-5 rounded-xl border border-border bg-card space-y-4 shadow-xs">
-            <div className="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+            <div className="p-3.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs text-orange-900 dark:text-orange-200 leading-relaxed">
               <strong><T>Aviso de Conformidade Regulatória:</T></strong> <T>Os certificados teóricos atestam a conclusão da ementa EAD. Habilitações operacionais de alto risco (ex: NR-35/NR-33) exigem a homologação prática em campo com instrutor credenciado e ASO vigente.</T>
             </div>
 
@@ -304,11 +304,11 @@ export default function DashboardPage() {
                   return (
                     <div
                       key={cert.id}
-                      className="p-4 rounded-xl border border-border bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:border-emerald-500/50 transition-colors"
+                      className="p-4 rounded-xl border border-border bg-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:border-blue-500/50 transition-colors"
                     >
                       <div className="space-y-1 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950/70 px-2 py-0.5 rounded">
                             {cert.userName}
                           </span>
                           <span className="text-muted-foreground">•</span>
@@ -316,7 +316,7 @@ export default function DashboardPage() {
                             Emitido: {issuedDate.toLocaleDateString("pt-BR")}
                           </span>
                           <span className="text-muted-foreground">•</span>
-                          <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                          <span className="text-[11px] font-semibold text-orange-600 dark:text-orange-400">
                             Reciclagem até: {validUntil.toLocaleDateString("pt-BR")}
                           </span>
                         </div>
@@ -331,7 +331,7 @@ export default function DashboardPage() {
                             className="inline-flex items-center gap-1 text-[10px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
                             title={translateUi("Copiar código para validação", locale)}
                           >
-                            {isCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                            {isCopied ? <Check className="w-3 h-3 text-blue-500" /> : <Copy className="w-3 h-3" />}
                             <span>{isCopied ? "Copiado!" : "Copiar"}</span>
                           </button>
                         </div>
@@ -340,7 +340,7 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => setSelectedCert(cert)}
-                          className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+                          className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                         >
                           <Award className="w-3.5 h-3.5" />
                           <span><T>Abrir Certificado</T></span>
@@ -350,7 +350,7 @@ export default function DashboardPage() {
                   );
                 })
               ) : metrics.isFullyCompleted ? (
-                <div className="p-5 text-center space-y-3 border border-emerald-500/30 rounded-xl bg-emerald-50/20 dark:bg-emerald-950/20">
+                <div className="p-5 text-center space-y-3 border border-blue-500/30 rounded-xl bg-blue-50/20 dark:bg-blue-950/20">
                   <p className="text-xs font-bold text-foreground">
                     <T>Você concluiu 100% das aulas deste treinamento!</T>
                   </p>
@@ -359,7 +359,7 @@ export default function DashboardPage() {
                       const newCert = issueCourseCertificate(featuredCourse);
                       setSelectedCert(newCert);
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                   >
                     <Award className="w-4 h-4" />
                     <span><T>Emitir Certificado com meu Nome (+250 XP)</T></span>

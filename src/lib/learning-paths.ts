@@ -96,6 +96,6 @@ export const DEMO_LEARNING_PATHS: LearningPath[] = [
     courseIds: ["rss3-manutencao-industrial", "rss3-pcm-planejamento", "rss3-excel-365", "rss3-power-bi"],
     estimatedTotalHours: 54,
     badgeCode: "PCM-RSS3",
-    gradient: "from-blue-950 via-slate-900 to-emerald-950",
+    gradient: "from-blue-950 via-slate-900 to-blue-950",
   },
 ];

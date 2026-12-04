@@ -169,7 +169,7 @@ export default function MbaDetailPage() {
                   <div className="mt-4">
                     <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mb-1.5">
                       <div
-                        className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                        className="bg-blue-500 h-full rounded-full transition-all duration-300"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -229,7 +229,7 @@ export default function MbaDetailPage() {
                                   <span>{item.modulesCount || 2} Módulos Técnicos</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
-                                  <Clock className="w-3 h-3 text-emerald-500" />
+                                  <Clock className="w-3 h-3 text-blue-500" />
                                   <span>{item.lessonsCount || 4} Aulas e Avaliações</span>
                                 </div>
                               </div>

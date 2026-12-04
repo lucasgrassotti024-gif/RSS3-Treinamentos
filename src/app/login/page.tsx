@@ -222,7 +222,7 @@ export default function LoginPage() {
         )}
 
         {successMessage && (
-          <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 flex items-start gap-2.5 text-xs text-emerald-700 dark:text-emerald-400">
+          <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 flex items-start gap-2.5 text-xs text-blue-700 dark:text-blue-400">
             <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMessage}</span>
           </div>

@@ -64,7 +64,7 @@ export default function ValidarCertificadoPage() {
         
         <div className="max-w-4xl mx-auto text-center relative z-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-800/60 border border-blue-700/60 text-blue-200 text-xs font-semibold backdrop-blur-xs">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-blue-400" />
             <span><T>Portal de Autenticidade e Conformidade Operacional</T></span>
           </div>
 
@@ -109,14 +109,14 @@ export default function ValidarCertificadoPage() {
             /* CERTIFICADO ENCONTRADO E VÁLIDO */
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
               {/* Card de Status Positivo */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 shadow-xl space-y-6">
+              <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border-2 border-blue-500/40 shadow-xl space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-7 h-7" />
                     </div>
                     <div>
-                      <span className="text-2xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md">
+                      <span className="text-2xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded-md">
                         <T>Documento Oficial Válido</T>
                       </span>
                       <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
@@ -169,7 +169,7 @@ export default function ValidarCertificadoPage() {
                         {result.workloadHours} Horas
                       </span>
                       <span>•</span>
-                      <span className="text-emerald-600 dark:text-emerald-400">
+                      <span className="text-blue-600 dark:text-blue-400">
                         {result.scorePercent || 100}% de Nota
                       </span>
                     </div>
@@ -196,7 +196,7 @@ export default function ValidarCertificadoPage() {
                 </div>
 
                 {/* Conformidade Regulatória (AGENTS.md) */}
-                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 text-xs leading-relaxed">
+                <div className="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/20 border border-orange-200 dark:border-orange-900/60 text-orange-900 dark:text-orange-200 text-xs leading-relaxed">
                   <strong><T>Aviso de Conformidade Regulatória (NRs):</T></strong> <T>Este registro certifica formalmente a conclusão da grade teórica na plataforma RSS3 Treinamentos. Para atividades operacionais de alto risco (ex: NR-35, NR-33, NR-10), a liberação para campo requer a respectiva validação prática presencial e ASO vigente.</T>
                 </div>
 
@@ -277,7 +277,7 @@ export default function ValidarCertificadoPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
                 3
               </div>
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">

@@ -76,12 +76,12 @@ export default function RecoverPasswordPage() {
         )}
 
         {submitted ? (
-          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2 text-xs">
-            <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-2 text-xs">
+            <div className="flex items-center gap-2 font-bold text-blue-800 dark:text-blue-300">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <span>{t.recovery.successTitle}</span>
             </div>
-            <p className="text-emerald-700 dark:text-emerald-300 leading-relaxed">
+            <p className="text-blue-700 dark:text-blue-300 leading-relaxed">
               {t.recovery.successMessage}
             </p>
           </div>

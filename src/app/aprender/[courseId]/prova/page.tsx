@@ -137,7 +137,7 @@ export default function CourseExamPage() {
               <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
               <div className="text-center">
                 <p className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400"><T>Nota de Corte</T></p>
-                <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">{passingScore}%</p>
+                <p className="text-lg font-black text-blue-600 dark:text-blue-400">{passingScore}%</p>
               </div>
               <div className="h-7 w-px bg-slate-200 dark:bg-slate-700" />
               <div className="text-center">
@@ -154,7 +154,7 @@ export default function CourseExamPage() {
             <div
               className={`mt-6 p-6 rounded-2xl border ${
                 isApproved
-                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100"
+                  ? "bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800 text-blue-900 dark:text-blue-100"
                   : "bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-900 dark:text-red-100"
               }`}
             >
@@ -162,7 +162,7 @@ export default function CourseExamPage() {
                 <div className="flex items-start gap-3.5">
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${
-                      isApproved ? "bg-emerald-600 text-white" : "bg-red-600 text-white"
+                      isApproved ? "bg-blue-600 text-white" : "bg-red-600 text-white"
                     }`}
                   >
                     {isApproved ? <Award className="w-7 h-7" /> : <AlertTriangle className="w-7 h-7" />}
@@ -200,7 +200,7 @@ export default function CourseExamPage() {
                       {issuedCert && (
                         <button
                           onClick={() => setIssuedCert(issuedCert)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer"
                         >
                           <Award className="w-3.5 h-3.5" />
                           <span><T>Ver Certificado Agora</T></span>
@@ -260,7 +260,7 @@ export default function CourseExamPage() {
                   }}
                   className={`w-8 h-8 rounded-lg text-xs font-bold flex items-center justify-center transition-all cursor-pointer ${
                     isAnswered
-                      ? "bg-emerald-600 text-white shadow-xs scale-105"
+                      ? "bg-blue-600 text-white shadow-xs scale-105"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80"
                   }`}
                 >
@@ -308,7 +308,7 @@ export default function CourseExamPage() {
                     if (submitted) {
                       if (opt.isCorrect) {
                         btnStyle =
-                          "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold";
+                          "border-blue-500 bg-blue-50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 font-semibold";
                       } else if (isSelected && !opt.isCorrect) {
                         btnStyle =
                           "border-red-500 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 font-semibold";
@@ -344,8 +344,8 @@ export default function CourseExamPage() {
                   <div
                     className={`p-3.5 rounded-xl text-xs leading-relaxed animate-in fade-in duration-200 ${
                       selectedOptId === correctOpt.id
-                        ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60"
-                        : "bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60"
+                        ? "bg-blue-50 dark:bg-blue-950/30 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60"
+                        : "bg-orange-50 dark:bg-orange-950/30 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60"
                     }`}
                   >
                     <strong>

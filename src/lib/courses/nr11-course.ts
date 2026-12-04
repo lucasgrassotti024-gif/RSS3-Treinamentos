@@ -48,7 +48,7 @@ export const nr11CourseData: CourseDemonstration = {
   },
   modulesCount: 3,
   lessonsCount: 15,
-  thumbnailGradient: "from-amber-600 via-orange-700 to-slate-950",
+  thumbnailGradient: "from-orange-600 via-orange-700 to-slate-950",
   coverImage: "/images/courses/nr11.jpg",
   categories: ["nr-regulamentar","conhecimento-operacional"],
   badgeCode: "NR-11",

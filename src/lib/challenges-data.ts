@@ -6,7 +6,7 @@ export const TECHNICAL_CHALLENGE_TRACKS: TechnicalChallengeTrack[] = [
     id: "desafio-power-bi-excel",
     slug: "desafio-power-bi-excel-analytics",
     badgeCode: "BI-EXCEL",
-    thumbnailGradient: "from-amber-600 via-emerald-600 to-blue-900",
+    thumbnailGradient: "from-orange-600 via-blue-600 to-blue-900",
     coverImage: "/images/courses/powerbi.jpg",
     schoolName: {
       "pt-BR": "Aplicativos & Produtividade",
@@ -458,7 +458,7 @@ export const TECHNICAL_CHALLENGE_TRACKS: TechnicalChallengeTrack[] = [
     id: "desafio-seguranca-nr35-nr10",
     slug: "desafio-seguranca-critica-nr35-altura",
     badgeCode: "NR-SEG",
-    thumbnailGradient: "from-red-700 via-orange-600 to-amber-950",
+    thumbnailGradient: "from-red-700 via-orange-600 to-orange-950",
     coverImage: "/images/courses/nr35.jpg",
     schoolName: {
       "pt-BR": "Segurança & Normas Regulamentadoras",
@@ -617,7 +617,7 @@ export const TECHNICAL_CHALLENGE_TRACKS: TechnicalChallengeTrack[] = [
     id: "desafio-gestao-projetos-evm",
     slug: "desafio-gestao-projetos-custos-evm",
     badgeCode: "GP-EVM",
-    thumbnailGradient: "from-emerald-700 via-teal-800 to-slate-950",
+    thumbnailGradient: "from-blue-700 via-teal-800 to-slate-950",
     coverImage: "/images/courses/projetos.jpg",
     schoolName: {
       "pt-BR": "Gestão Industrial & Projetos",
@@ -935,7 +935,7 @@ export const TECHNICAL_CHALLENGE_TRACKS: TechnicalChallengeTrack[] = [
     id: "desafio-pintura-anticorrosao",
     slug: "desafio-pintura-industrial-corrosao-qualidade",
     badgeCode: "PINT-QUAL",
-    thumbnailGradient: "from-orange-600 via-amber-700 to-slate-950",
+    thumbnailGradient: "from-orange-600 via-orange-700 to-slate-950",
     coverImage: "/images/courses/pintura.jpg",
     schoolName: {
       "pt-BR": "Pintura Industrial & Tratamento de Superfície",
@@ -1094,7 +1094,7 @@ export const TECHNICAL_CHALLENGE_TRACKS: TechnicalChallengeTrack[] = [
     id: "desafio-rigging-nr11",
     slug: "desafio-rigging-movimentacao-nr11-cargas",
     badgeCode: "RIG-NR11",
-    thumbnailGradient: "from-amber-700 via-orange-800 to-slate-950",
+    thumbnailGradient: "from-orange-700 via-orange-800 to-slate-950",
     coverImage: "/images/courses/nr11.jpg",
     schoolName: {
       "pt-BR": "Segurança do Trabalho e Movimentação Industrial",

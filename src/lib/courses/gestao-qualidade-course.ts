@@ -48,7 +48,7 @@ export const gestaoQualidadeCourseData: CourseDemonstration = {
   },
   modulesCount: 3,
   lessonsCount: 9,
-  thumbnailGradient: "from-amber-900 via-orange-950 to-slate-950",
+  thumbnailGradient: "from-orange-900 via-orange-950 to-slate-950",
   coverImage: "/images/courses/gestao-qualidade.jpg",
   categories: ["qualidade-processos","gestao-produtividade"],
   badgeCode: "GQ-RSS3",

@@ -71,7 +71,7 @@ export default function CertificadosPage() {
             href="/validar"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors backdrop-blur shrink-0 self-start md:self-auto"
           >
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-blue-400" />
             <span><T>Validador Público de Certificados</T></span>
             <ArrowRight className="w-4 h-4 text-white/70" />
           </Link>
@@ -81,8 +81,8 @@ export default function CertificadosPage() {
       {/* Conteúdo Principal */}
       <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex-1 space-y-6">
         {/* Aviso de Conformidade Regulatória (AGENTS.md) */}
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-xs sm:text-sm text-orange-900 dark:text-orange-200 leading-relaxed flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
           <div>
             <strong><T>Aviso de Conformidade Regulatória:</T></strong> <T>Os certificados emitidos no portal atestam a conclusão e aproveitamento na ementa teórica EAD. Habilitações operacionais formais para frentes regulamentadas (ex: NR-35, NR-33, NR-10) demandam homologação prática presencial em campo com instrutor credenciado e ASO vigente.</T>
           </div>
@@ -120,7 +120,7 @@ export default function CertificadosPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-2xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300">
+                      <span className="text-2xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300">
                         {cert.schoolName["pt-BR"]}
                       </span>
                       <span className="text-3xs font-mono text-slate-400 truncate max-w-[150px]">
@@ -147,7 +147,7 @@ export default function CertificadosPage() {
                         <Clock className="w-3.5 h-3.5 text-orange-500" />
                         {cert.workloadHours} horas
                       </span>
-                      <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Aproveitamento: {cert.scorePercent || 100}%
                       </span>
@@ -170,7 +170,7 @@ export default function CertificadosPage() {
                       className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title={translateUi("Validar Código Publicamente", locale)}
                     >
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                      <ShieldCheck className="w-4 h-4 text-blue-600" />
                     </Link>
                   </div>
                 </div>

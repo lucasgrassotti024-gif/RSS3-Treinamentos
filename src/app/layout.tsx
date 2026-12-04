@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | RSS3 Treinamentos",
   },
   description:
-    "Plataforma de treinamentos técnicos industriais, gestão de riscos operacionais e matriz de competências da RSS3 Soluções Industriais LTDA.",
+    "RSS3 de treinamentos técnicos industriais, gestão de riscos operacionais e matriz de competências da RSS3 Soluções Industriais LTDA.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

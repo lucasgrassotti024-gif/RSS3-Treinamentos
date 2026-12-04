@@ -125,7 +125,7 @@ export const uiTranslations: Record<string, [string, string]> = {
   "Parabéns! Você completou com sucesso este treinamento.": ["Congratulations! You have successfully completed this training.", "¡Felicitaciones! Completaste con éxito esta capacitación."],
   "Pendente": ["Pending", "Pendiente"],
   "Perguntas para Reflexão Individual e Diálogo de Equipe": ["Questions for Individual Reflection and Team Discussion", "Preguntas para Reflexión Individual y Diálogo en Equipo"],
-  "Plataforma Corporativa de Capacitação": ["Corporate Training Platform", "Plataforma Corporativa de Capacitación"],
+  "RSS3 Corporativa de Capacitação": ["Corporate Training Platform", "RSS3 Corporativa de Capacitación"],
   "Pontos de Atenção Obrigatória:": ["Mandatory Attention Points:", "Puntos de Atención Obligatoria:"],
   "Pontuação acumulada": ["Accumulated score", "Puntuación acumulada"],
   "Portal Corporativo de Treinamentos Técnicos e Segurança Operacional": ["Corporate Portal for Technical Training and Operational Safety", "Portal Corporativo de Capacitación Técnica y Seguridad Operacional"],

@@ -59,7 +59,7 @@ export default function AssistantPage() {
 
   // Fallbacks de i18n seguros para aiChat
   const aiT = t.aiChat || {
-    title: "Copiloto IA",
+    title: "Copiloto RSS3",
     newChat: "Nova Conversa",
     newShort: "Nova",
     history: "Histórico",
@@ -557,8 +557,8 @@ export default function AssistantPage() {
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>{aiT.backToSite}</span>
           </Link>
-          <span className="text-[10px] text-emerald-400 flex items-center gap-1 font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[10px] text-blue-400 flex items-center gap-1 font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
             {aiT.statusOnline}
           </span>
         </div>

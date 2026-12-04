@@ -113,7 +113,7 @@ export function Header() {
             title={theme === "light" ? "Modo Escuro" : "Modo Claro"}
             aria-label="Alternar tema visual"
           >
-            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
+            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-orange-400" />}
           </button>
 
           {/* Área do Usuário / Login */}

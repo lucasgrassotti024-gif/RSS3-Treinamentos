@@ -48,7 +48,7 @@ export const manutencaoIndustrialCourseData: CourseDemonstration = {
   },
   modulesCount: 4,
   lessonsCount: 7,
-  thumbnailGradient: "from-amber-700 via-orange-800 to-slate-950",
+  thumbnailGradient: "from-orange-700 via-orange-800 to-slate-950",
   coverImage: "/images/courses/manutencao.jpg",
   categories: ["conhecimento-operacional", "qualidade-processos"],
   badgeCode: "MANUT-IND",

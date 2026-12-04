@@ -22,7 +22,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
         <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 dark:text-blue-400">
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <div>
@@ -34,7 +34,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 self-start sm:self-auto">
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 self-start sm:self-auto">
               13 Ordens • Colunas A a F
             </span>
           </div>
@@ -77,9 +77,9 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                     <td className="px-3 py-2">
                       <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                         r.status === "Concluída"
-                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          ? "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
                           : r.status === "Em Andamento"
-                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                          ? "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300"
                           : "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300"
                       }`}>
                         {r.status}
@@ -92,9 +92,9 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
               <tfoot className="bg-slate-50 dark:bg-slate-800/50 font-bold border-t border-slate-200 dark:border-slate-700 text-[11px]">
                 <tr>
                   <td colSpan={4} className="px-3 py-2 text-right uppercase tracking-wider text-slate-500">Total Geral (13 OS):</td>
-                  <td className="px-3 py-2 text-right font-mono text-emerald-600 dark:text-emerald-400">138 h</td>
+                  <td className="px-3 py-2 text-right font-mono text-blue-600 dark:text-blue-400">138 h</td>
                   <td className="px-3 py-2"></td>
-                  <td className="px-3 py-2 text-right font-mono text-emerald-600 dark:text-emerald-400">R$ 109.850,00</td>
+                  <td className="px-3 py-2 text-right font-mono text-blue-600 dark:text-blue-400">R$ 109.850,00</td>
                 </tr>
               </tfoot>
             </table>
@@ -107,7 +107,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
         <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400">
+              <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/60 flex items-center justify-center text-orange-600 dark:text-orange-400">
                 <Database className="w-5 h-5" />
               </div>
               <div>
@@ -115,11 +115,11 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   Modelo Dimensional Star Schema da Prova — Power BI & DAX
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Relacionamento 1:N entre <code className="text-amber-700 dark:text-amber-300 font-bold">dEquip[IdEquip]</code> e <code className="text-amber-700 dark:text-amber-300 font-bold">fOS[IdEquip]</code>.
+                  Relacionamento 1:N entre <code className="text-orange-700 dark:text-orange-300 font-bold">dEquip[IdEquip]</code> e <code className="text-orange-700 dark:text-orange-300 font-bold">fOS[IdEquip]</code>.
                 </p>
               </div>
             </div>
-            <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 self-start sm:self-auto">
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60 self-start sm:self-auto">
               1:N Star Schema
             </span>
           </div>
@@ -139,29 +139,29 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
               <table className="w-full text-xs text-left">
                 <thead className="bg-slate-50 dark:bg-slate-900/80 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
                   <tr>
-                    <th className="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">IdEquip (PK)</th>
+                    <th className="px-3 py-2 font-mono text-orange-600 dark:text-orange-400">IdEquip (PK)</th>
                     <th className="px-3 py-2">NomeEquip</th>
                     <th className="px-3 py-2">Linha</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B01</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B01</td>
                     <td className="px-3 py-2 font-medium">Bomba Principal Caldeira</td>
                     <td className="px-3 py-2 text-slate-500">Linha 1</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B02</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B02</td>
                     <td className="px-3 py-2 font-medium">Bomba Auxiliar Caldeira</td>
                     <td className="px-3 py-2 text-slate-500">Linha 1</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B03</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B03</td>
                     <td className="px-3 py-2 font-medium">Compressor de Ar Industrial</td>
                     <td className="px-3 py-2 text-slate-500">Linha 2</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B04</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B04</td>
                     <td className="px-3 py-2 font-medium">Exaustor de Gases</td>
                     <td className="px-3 py-2 text-slate-500">Linha 2</td>
                   </tr>
@@ -173,10 +173,10 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
             <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
               <div className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                  <Table2 className="w-3.5 h-3.5 text-emerald-500" />
+                  <Table2 className="w-3.5 h-3.5 text-blue-500" />
                   Tabela Fato: <code>fOS</code>
                 </span>
-                <span className="text-[10px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded">
+                <span className="text-[10px] font-mono bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded">
                   6 registros (Lado N)
                 </span>
               </div>
@@ -184,7 +184,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                 <thead className="bg-slate-50 dark:bg-slate-900/80 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="px-3 py-2">IdOS</th>
-                    <th className="px-3 py-2 font-mono text-amber-600 dark:text-amber-400">IdEquip (FK)</th>
+                    <th className="px-3 py-2 font-mono text-orange-600 dark:text-orange-400">IdEquip (FK)</th>
                     <th className="px-3 py-2">Data</th>
                     <th className="px-3 py-2 text-right">Horas</th>
                     <th className="px-3 py-2">Tipo</th>
@@ -193,7 +193,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-01</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B01</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B01</td>
                     <td className="px-3 py-2 text-slate-500">05/01/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">4 h</td>
                     <td className="px-3 py-2">
@@ -204,7 +204,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-02</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B02</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B02</td>
                     <td className="px-3 py-2 text-slate-500">12/01/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">6 h</td>
                     <td className="px-3 py-2">
@@ -215,7 +215,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-03</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B01</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B01</td>
                     <td className="px-3 py-2 text-slate-500">20/01/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">2 h</td>
                     <td className="px-3 py-2">
@@ -226,7 +226,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-04</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B03</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B03</td>
                     <td className="px-3 py-2 text-slate-500">02/02/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">8 h</td>
                     <td className="px-3 py-2">
@@ -237,7 +237,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-05</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B02</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B02</td>
                     <td className="px-3 py-2 text-slate-500">14/02/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">3 h</td>
                     <td className="px-3 py-2">
@@ -248,7 +248,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                     <td className="px-3 py-2 font-mono font-bold text-blue-600 dark:text-blue-400">OS-06</td>
-                    <td className="px-3 py-2 font-mono font-bold text-amber-600 dark:text-amber-400">B01</td>
+                    <td className="px-3 py-2 font-mono font-bold text-orange-600 dark:text-orange-400">B01</td>
                     <td className="px-3 py-2 text-slate-500">25/02/2026</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">5 h</td>
                     <td className="px-3 py-2">
@@ -261,7 +261,7 @@ export function CourseReferenceTables({ courseId }: CourseReferenceTablesProps) 
                 <tfoot className="bg-slate-50 dark:bg-slate-800/50 font-bold border-t border-slate-200 dark:border-slate-700 text-[11px]">
                   <tr>
                     <td colSpan={3} className="px-3 py-2 text-right text-slate-500 uppercase tracking-wider">Total de Horas:</td>
-                    <td className="px-3 py-2 text-right font-mono text-emerald-600 dark:text-emerald-400">28 h</td>
+                    <td className="px-3 py-2 text-right font-mono text-blue-600 dark:text-blue-400">28 h</td>
                     <td className="px-3 py-2 text-[10px] text-slate-400 font-normal">Jan: 12h | Fev: 16h</td>
                   </tr>
                 </tfoot>
